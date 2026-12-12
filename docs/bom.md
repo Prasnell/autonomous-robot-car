@@ -1,6 +1,6 @@
 # Bill of materials
 
-Every part from the hardware facts in `CLAUDE.md`. Plug-in connectors only: nothing needs soldering. 
+Every part from the hardware facts in `CLAUDE.md`. Plug-in connectors as much as possible, limited soldering. 
 
 Links for every part are coming with the P3R3 parts kit. Until then, the part names and notes are enough to source them
 
