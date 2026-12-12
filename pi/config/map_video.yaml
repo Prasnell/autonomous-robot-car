@@ -1,0 +1,45 @@
+# Offline presentation only; never changes the semantic candidate or review map.
+width: 1920
+height: 1080
+background: '#111418'
+margin_px: 72
+rotate_clockwise: true  # Put the long house axis across the landscape frame.
+zone_padding_mm: 1000
+zone_alpha: 46
+zone_font_px: 34
+landmark_font_px: 25
+secondary_font_px: 16  # Every retained landmark outside the primary selection, including low confidence.
+zone_colors:
+  living room: '#65a9ec'
+  hallway: '#b795eb'
+  family area: '#5bc79c'
+  dining area: '#ec88b9'
+  kitchen: '#efb668'
+# One entry per display label. Separate couches are selected near their own zones.
+landmarks:
+  - label: digital piano
+    aliases: [digital piano]
+  - label: couch
+    aliases: [couch, sofa, sectional sofa, leather sofa]
+    zone: living room
+  - label: coffee table
+    aliases: [coffee table]
+  - label: console table
+    aliases: [console table, glass console table]
+  - label: stairs
+    aliases: [stairs, staircase, stairway]
+  - label: fireplace
+    aliases: [fireplace]
+  - label: television
+    aliases: [television, tv]
+  - label: sectional
+    aliases: [sectional, sectional sofa, couch, sofa]
+    zone: family area
+  - label: recliner
+    aliases: [recliner, recliner chair]
+  - label: dining table
+    aliases: [dining table]
+  - label: island
+    aliases: [island, kitchen island]
+  - label: refrigerator
+    aliases: [refrigerator, fridge]

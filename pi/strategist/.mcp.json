@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "robot": {
+      "command": "/home/<user>/venvs/robot/bin/python",
+      "args": ["/home/<user>/llm-robot-car/pi/mcp_server.py"],
+      "env": {"ROBOT_MODEL_NAME": "claude-opus-5-5"}
+    }
+  }
+}

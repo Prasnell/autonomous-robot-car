@@ -1,0 +1,45 @@
+# Lens calibration from pi/tools/calibrate_lens.py. Do not edit by hand, re-run the tool.
+# camera_matrix and dist_coeffs are for the image size above. `model` names the one to use.
+# standard/rational: use cv2.undistort and friends. fisheye: use cv2.fisheye.*.
+schema: camera_calibration/1
+date: '2026-10-18T19:28:58-07:00'
+run_id: 20261018-090300-s03
+git_pi: b007599
+camera: Innomaker U20CAM-1080p-S1, 120 degree lens, USB 0c45:6366
+image_width: 640
+image_height: 360
+board_inner_corners: [9, 6]
+square_mm: 25.0
+photos: 20
+model: fisheye
+models:
+  standard:
+    rms_px: 0.4623
+    camera_matrix:
+    - [411.4457, 0.0, 327.2783]
+    - [0.0, 410.8568, 213.3959]
+    - [0.0, 0.0, 1.0]
+    dist_coeffs: [-0.42023706, 0.18920344, 0.0011620451, 0.00080396274, -0.040833937]
+    photos_used: 20
+    worst_photo_px: 1.195
+    fov: {h_deg: 97.2, v_deg: 51.4, d_deg: 96.8}
+  rational:
+    rms_px: 0.4478
+    camera_matrix:
+    - [411.8426, 0.0, 329.8698]
+    - [0.0, 411.1582, 213.8577]
+    - [0.0, 0.0, 1.0]
+    dist_coeffs: [17.044035, -0.94275788, 0.00098334549, 0.00029942435, -0.93350477, 17.522036, 6.5859876, -2.8248899]
+    photos_used: 20
+    worst_photo_px: 1.194
+    fov: {h_deg: 97.7, v_deg: 51.5, d_deg: 96.5}
+  fisheye:
+    rms_px: 0.4498
+    camera_matrix:
+    - [411.7616, 0.0, 331.0297]
+    - [0.0, 411.0559, 216.4842]
+    - [0.0, 0.0, 1.0]
+    dist_coeffs: [-0.1190794, -0.02300497, 0.040750158, -0.023734629]
+    photos_used: 20
+    worst_photo_px: 1.197
+    fov: {h_deg: 97.7, v_deg: 51.5, d_deg: 121.7}

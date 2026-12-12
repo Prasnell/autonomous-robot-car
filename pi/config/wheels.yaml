@@ -1,0 +1,66 @@
+# Wheel sets (fw 2.3.0, 2026-10-29; set B chosen 2026-10-30, set A the baseline and backup). The ESP32 owns the active set and its ticks/mm (WHEELS, docs/protocol.md); the Pi
+# reads the set from HELLO / ST wheels= and takes from here what depends on the wheel size: the heights.
+# A set may give its own measured camera_height_mm / tof_height_mm (set C): they replace the base set's height plus the
+# radius difference for that set only. The front tyres move with the set, the sensors do not: tof_setback_mm (front
+# tyres ahead of the ToF face) and half_track_mm (wheel speeds to a turn rate) are per set, the values below for a set
+# that gives none (A and B). robot/wheels.py reads them at use time from the set the ESP32 reports, for every gap to
+# the tyres, dock threshold, approach_object, find_ball and follow_path (docs/wheel_set_c.md).
+# Measure each diameter with calipers across the tread, car off the ground (set B's soft tyres squash under load:
+# the ride height difference is what matters here, and the wheel trial measures the rolling ticks/mm). Set B: measure
+# it with the foam in, as it will run. The wheel trial also uses the diameter for the once-per-turn ripple frequency.
+base_set: A                 # the heights below were measured on this set (stage 03)
+camera_height_mm: 87.0      # lens centre above the floor on the base set (docs/measurements.md, stage 03)
+camera_pitch_deg: 2.85      # the camera's view axis points this far ABOVE level (positive = up). Not wheel-set
+                            # dependent. Measured 2026-10-31 from tag 10's centre height (280 mm) in runs
+                            # 20261031-090400/205402/210358/210434/210539 at 1.63 and 3.1 m: 2.85 +/- 0.2 deg
+                            # (docs/measurements.md, camera pitch). By eye the mount looks level: a mount or optical
+                            # centre offset; robot/lens.py turns every ray by it (ground plane, bearings, tags)
+tof_height_mm: 120.0        # ToF centre above the floor on the base set
+tof_ahead_mm: 155.0         # ToF front face ahead of the rear axle (the pose point): the chassis, every set. 205 - 50,
+                            # measured 2026-10-24 (front tyres 205 ahead of the rear axle, ToF face 50 behind them)
+tof_setback_mm: 50          # front tyres (the front-most point) ahead of the ToF face, sets A and B (2026-10-24). The
+                            # front-most point is tof_ahead_mm + this: 205 on A and B
+pivot_overshoot_mm_s: 0     # the measured forward wheel over the preset at a pivot's start, sets that give none (A and B:
+                            # set B's creep pivots fired Tier 0 at t0 174 to 175, inside the 20% drift correction).
+                            # The ESP32's Tier 0 uses the measured speed when larger: gohome.pivot_tier0_mm mirrors it
+half_track_mm: 175          # effective half-track that turns wheel speeds into a body turn rate, sets A and B (set A's
+                            # yaw calibration; skid-steer tyres slip, so it is wider than half the 192.5 track)
+sets:
+  A:
+    diameter_mm: 67.5       # hard wheels, tape removed. Measured: not yet
+  B:
+    diameter_mm: 73.5       # 75 mm soft rubber, foam-stuffed: 3 mm higher than A. Measured 2026-10-30 loaded, foam in:
+                            # axle height x 2 (ground clearance 1.2 cm); ticks/mm by tape 2.09 on 2026-10-30 (2.10 for 73.5),
+                            # 2.062 on 2026-10-31 after the washers (2678 ticks over 1298 mm; saved, WHEELS CAL B 2.062)
+  C:
+    diameter_mm: 90.0       # REV DUO 90 mm, omni on the front, traction on the rear (the encoders). Fitted and measured
+                            # loaded on the floor 2026-12-04. Firmware fw 2.4.5: WHEELS C, seeded at 1.684 ticks/mm
+                            # (set B's 2.062 x 73.5 / 90, config.h WHEEL_C_TPM_SEED), uncalibrated until the wheel trial
+    camera_height_mm: 96.0  # driving camera lens centre above the floor, measured 2026-12-04 (the radius rule gives 98.25)
+    tof_height_mm: 132.0    # ToF window centre above the floor, measured 2026-12-04 (the radius rule gives 131.25)
+    tof_setback_mm: 59      # the ToF face behind the front-most point: 59 by tape on 2026-12-05 (57 on 2026-12-04; B 50).
+                            # Every gap to the tyres, the dock aim (75 + this) and s06_floor's Tier 0 limit use it.
+                            # The firmware's Tier 0 extra for set C is this less set B's 50 (config.h
+                            # WHEEL_T0_EXTRA_C_MM 9, fw 2.4.6): change both together
+    front_mm: 212           # rear axle to the front-most point, by tape 2026-12-05 (the ToF face 155 + 59 would say
+                            # 214: the two tape readings disagree by 2 mm; the measured one is used). Lens 42 behind it
+    length_mm: 260          # front-most to rear-most point including the wheels, 2026-12-05 (s06_floor f_setup shows it).
+                            # The Pi's outline on this set (robot/car.py, read at use time): path checks, corridors,
+                            # pivot sweeps and clearance; the rear-most point is this less front_mm, 48 behind the axle
+    width_mm: 215           # widest point including the wheels, 2026-12-05 (as length_mm)
+    wheelbase_mm: 170       # front axle to rear axle by tape, 2026-12-05 (car.yaml's 172.5 is set B's)
+    pivot_ahead_mm: 0       # a pivot in place turns about this point ahead of the rear axle: the omni fronts slide, the
+                            # rear axle stays put (sets A and B: half the wheelbase). robot/car.py pivot_clear_mm (117
+                            # here, B 159), go_home's pivot sweep and lanes; docs/wheel_set_c.md, pivot point
+    moving_turn_factor: 0.40  # share of the wheel-speed turn the body makes with both wheels going forward: the omni
+                            # fronts slide sideways. ARC 500 -90 slow (run 20261205-090100-s06floor): 51 deg on the gyro
+                            # for 130 deg of encoder yaw, 0.39 (the tape said 56, 0.43). follow_path steers on the
+                            # half-track / this; the firmware's ARC uses the same number (config.h WHEEL_MOVE_TURN_C).
+                            # Measure: docs/wheel_set_c.md, moving-turn factor
+    rear_track_mm: 200.0    # rear tyre centre to centre (185 between the inner faces, tyres 15 wide), 2026-12-04. The
+                            # firmware's yaw estimate for C uses it (config.h WHEEL_C_HALF_TRACK_MM); WHEELS YAW C overrides
+    pivot_overshoot_mm_s: 120  # creep TURNs on set C: ST vl / vr's forward wheel 110 median, 231 at p95, 315 once (77
+                            # samples, runs 2026-12-04 to 07); run 20261207-090000-demo fired Tier 0 at t0=237, a
+                            # measured 248. 130 + 120 = 250 gives the Pi t0 238 (gohome.pivot_tier0_mm)
+    half_track_mm: 100.0    # omni fronts: the body pivots about the rear axle, so half the rear track. Replace with the
+                            # wheel trial's measured value (check_trial.py prints it: tpd / tpm x 180 / pi)

@@ -1,0 +1,69 @@
+# Offline only. Read at each label_session invocation.
+model: gemini-robotics-er-2-preview
+endpoint: interactions  # interactions or generateContent; fixed Gemini host.
+thinking_field: generation_config.thinking_level  # Dotted request field; generateContent uses generationConfig.thinkingConfig.thinkingLevel.
+thinking_level: medium
+wheel_set: B  # Recorded session wheel set; sets the prompt height without contacting hardware.
+timeout_s: 90
+attempts: 3
+backoff_s: 2
+max_output_tokens: 8192
+single_range_mm: 2500  # Prior only: object points are not floor contact points.
+single_uncertainty_mm: 2500
+bearing_sigma_deg: 3  # Assumed VLM pointing error, not calibrated.
+pose_sigma_mm: 200  # Conservative floor for corrected pose uncertainty.
+min_baseline_mm: 300
+min_crossing_deg: 10
+max_range_mm: 15000
+association_mm: 700  # Ray residual gate for same-label instance association.
+merge_mm: 1000  # Maximum separation of same-group hypotheses; source points are retained.
+room_min_share: 0.6666666667  # Share of all expected frames, including failed ones.
+estimated_input_tokens: 1200  # Planning estimate per image and prompt, not a billing guarantee.
+estimated_output_tokens: 2000  # Includes thinking; actual usage is reported separately.
+input_usd_per_million: 1.00  # Preview pricing checked 2026-11-14; verify before the real run.
+output_usd_per_million: 5.00
+synonyms:
+  sofa: couch
+  sofas: couch
+  couches: couch
+  fridges: refrigerator
+  fridge: refrigerator
+  refrigerators: refrigerator
+  kitchen island: island
+  islands: island
+  digital pianos: digital piano
+  coffee tables: coffee table
+  dining tables: dining table
+  staircase: stairs
+  stairway: stairs
+  chairs: chair
+  stools: stool
+  windows: window
+  doors: door
+# Geometry cleanup is independent of the VLM request cache.
+merge_groups:
+  couch: [couch, sofa, sectional sofa, leather sofa]
+  curtain: [curtain, curtains]
+  wall art: [picture frame, framed picture, wall art]
+  island: [island, kitchen island]
+  refrigerator: [refrigerator, fridge]
+  room divider: [room divider, decorative screen, decorative partition wall, room divider screen, partition wall]
+  console table: [console table, glass console table]
+  stairs: [stairs, stair railing, bannister, staircase]
+  window shutter: [window shutter, window shutters, window with shutters]
+  recliner: [recliner, recliner chair]
+ignore_labels: [electrical outlet, wall outlet, power outlet, thermostat, shoes, dish towel, door stopper, wall mounted hook, paper towel holder, pillow, basket, computer tower]
+zone_cues:
+  living room: [digital piano, coffee table, console table]
+  hallway: [stairs, room divider]
+  family area: [television, fireplace, recliner, couch, curtain]
+  kitchen: [island, refrigerator, dining table]
+
+# Human zone vocabulary, independent of the fixed VLM room vocabulary.
+zones:
+  - name: living room
+  - name: hallway
+  - name: family area
+  - name: kitchen
+  - name: dining area
+    parent: family area

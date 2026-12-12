@@ -1,0 +1,23 @@
+# The car's size on the Pi: one setting for every path check and clearance (pi/robot/car.py reads it).
+# Used by robotd (arc reach, the follow_path refusals), pi/robot/pathfollow.py (the outline and its guard),
+# pi/sim/sim_world.py (the simulated car) and pi/tools/pivot_clearance.py.
+#
+# 2026-10-30: washers on all four wheels. Width and track measured after them on 2026-10-31 (calibration day).
+# When width changes, also update the numbers quoted as text for the model, half the width + 50 and + 100
+# (160 and 210 mm at 220): pi/strategist/CLAUDE.md (the 210 mm rule) and pi/mcp_server.py (follow_path).
+length_mm: 238          # front tyres (front-most point) to the rear-most point. Measured 2026-10-24
+width_mm: 220           # outside of the left tyres to outside of the right tyres, the widest point.
+                        # Measured 2026-10-31, after the washers (225 on 2026-10-24, before them)
+track_mm: 192.5         # centre of the left tyres' tread to the centre of the right ones. Measured 2026-10-31,
+                        # after the washers
+wheelbase_mm: 172.5     # front axle to rear axle. Measured 2026-10-24
+
+# The floor session's fixed measurements (pi/tools/s06_floor.py f_setup shows each with Enter to accept). The body only:
+# what follows the wheel set (length and width including the wheels, wheelbase, ToF setback, rear axle to the
+# front-most point) is in pi/config/wheels.yaml for each set. Measured 2026-12-05.
+body_box_mm: [215, 155]     # the grey chassis box, length x width, without the wheels
+tof_side_mm: 0              # ToF centre left of the car's centre line (negative: right)
+tape_points_mm:             # spacing of the two taped points on each face, for the angle readings against line A
+  side: 215
+  front: 160
+  rear: 160

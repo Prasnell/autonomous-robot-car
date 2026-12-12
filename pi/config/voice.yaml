@@ -1,0 +1,15 @@
+# robotd's speaking voice (robot/voice.py reads this when its speech thread starts: restart robotd after a change).
+# Piper models live in ~/models/piper. The effects run in voice.py on each phrase's WAV (numpy, no extra package):
+#   pitch_semitones  raises the pitch with the length kept (Piper speaks slower by the same factor first)
+#   ring_hz, ring_mix  a ring modulator at ring_hz, mixed in at ring_mix (0 to 1): the classic robot buzz
+#   metal_ms, metal_feedback  a short comb (delay metal_ms, feedback 0 to 0.9): a metallic ring
+# Samples of each (2026-11-23): pi/tools/voice_samples.py writes them to ~/voice_samples/ without playing them.
+# Quiet hours cap the volume whatever the voice (voice.QUIET_VOLUME).
+voice: northern_english_male   # the one robotd speaks with: a name from voices below
+voices:
+  northern_english_male: {model: en_GB-northern_english_male-medium.onnx}   # the voice since stage 09 (hard to follow across a room over the motors, 2026-11-23)
+  amy: {model: en_US-amy-medium.onnx}                                       # sample 1: clearer, higher
+  amy_bright: {model: en_US-amy-medium.onnx, pitch_semitones: 1.5}          # sample 2: amy pitched up a little
+  robot_ring: {model: en_US-amy-medium.onnx, pitch_semitones: 2.0, ring_hz: 45, ring_mix: 0.3}       # sample 3
+  robot_metal: {model: en_US-amy-medium.onnx, pitch_semitones: 2.0, metal_ms: 5, metal_feedback: 0.35, ring_hz: 80, ring_mix: 0.15}  # sample 4
+  lessac: {model: en_US-lessac-medium.onnx}                                 # extra: the other clear en_US voice

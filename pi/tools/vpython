@@ -1,0 +1,5 @@
+#!/bin/sh
+# The YOLO venv's Python with the system OpenCV 4.10 instead of its pip OpenCV 5.0 (see pi/syscv/README.md).
+# Usage: pi/tools/vpython pi/tools/record.py --vision      (any script that runs YOLO)
+here="$(cd "$(dirname "$0")/.." && pwd)"
+exec env PYTHONPATH="$here/syscv${PYTHONPATH:+:$PYTHONPATH}" "$HOME/venvs/yolo/bin/python" "$@"

@@ -1,0 +1,105 @@
+# go_home tuning (robot/gohome.py, reworked 2026-11-01 evening): continuous driving on a streamed VEL with the heading
+# held on the gyro, one pivot per change of direction, the side kept round each obstacle.
+# robotd reads this file at the start of every go_home, so a change takes effect on the next go_home without
+# restarting anything. Delete a line to get its default (the value shown). Distances mm (gaps to the front tyres),
+# angles degrees, speeds mm/s. The values used for each run are written to controller.log (go_home event=config).
+#
+# From the first version (floor experiments 2026-11-01): leg_mm and spin_min_deg became continuous driving and
+# hold_deg; body_clear_mm and pass_mm became the swept-outline check (spin_margin_mm). Every value here lives only
+# here (docs/parameters.md); comments name other settings, never their values.
+
+# Corridor: what counts as a clear lane (the car's half width comes from pi/config/car.yaml)
+side_margin_mm: 30          # a lane is clear where nothing is within half_width + this of its centre line; a gap is
+                            # passable when the car fits with this much each side (push it down to find the limit)
+decide_mm: 900              # an obstacle in the lane nearer than this: choose a side and pivot now
+view_half_deg: 20           # lanes this far either side of straight ahead count as seen
+lane_step_deg: 2            # lanes tried every this many degrees
+target_mm: 350              # ToF points this close to the home tag are its wall (or box) itself, never an obstacle
+zone_spread_deg: 2.0        # a ToF zone becomes points across +/- this of its centre
+edge_slack_deg: 3.0         # a zone on an obstacle's edge (its neighbour reads well past it) only knows the edge is
+                            # somewhere in the zone: its points get this benefit of the doubt, as an angle seen from
+                            # the ToF (so more far away, little close in)
+gap_slack_deg: 8.0          # the same for anything with obstacles on both sides of the lane (a gap): judged up close,
+                            # not closed from afar. A zone smears an edge about 0.7 of its 7.5 deg (the 2026-11-01 floor
+                            # runs) plus zone_spread_deg: about 7.25 deg (6.0 passed the fake only while frames at
+                            # speed failed to confirm, 2026-11-02)
+zone_blur_deg: 3.75         # within the braking zone at the open speed a zone only says an obstacle is somewhere in its
+                            # 7.5 deg: a point this far outside a lane's edge (as an angle seen from the ToF) counts as
+                            # in it, so a box at the corridor's edge counts from about 0.9 m at med, not at 0.4 m
+                            # (run 20261102-090000-demo); it replaces edge_slack_deg there. 0: off
+near_hold_grids: 3          # an obstacle counted straight ahead stays counted until this many grids in a row see it
+                            # out of the way (on and off sightings at speed)
+
+# Speed: by distance, not by a fraction of the trip
+open_preset: med            # top speed with the corridor clear well ahead: creep, slow, med or fast,
+                            # never above robotd's --max-speed (demo_up --max-speed)
+accel_mm_s2: 400            # speeding up
+decel_mm_s2: 120            # the braking zone: down to slow by slow_zone_mm (event=config logs brake_zone)
+slow_zone_mm: 500           # at most the slow preset with something in the corridor this close...
+creep_zone_mm: 250          # ...creep this close
+stop_gap_mm: 150            # nothing in the corridor nearer than this (for the car's own width), or stop
+squeeze_mm: 60              # something within half_width + this of the centre line beside or just ahead: creep
+ramp_down_mm_s2: 1000       # slowing down for a pivot (never brakes from full speed)
+
+# Heading
+hold_deg: 8                 # lanes under this off the heading are steered out while driving, no pivot
+steer_mm_s_per_deg: 6       # VEL steering for the heading hold (the body turns moving_turn_factor of it)
+steer_max_frac: 0.3         # ...at most this share of the speed
+
+# Turning while moving (wheel set B today turns only a small share of the commanded turn while driving forward,
+# almost all of it pivoting). Off: every direction change over hold_deg is a pivot. On: changes up to moving_turn_max_deg while
+# moving are steered instead. Decide with docs/wheel_inserts_check.md when the harder inserts arrive.
+moving_turn_factor: 0.15    # share of the commanded wheel turn the body makes while driving forward (measure it)
+moving_turns: false         # true: gentle turns while moving instead of pivots
+moving_turn_max_deg: 30     # ...for direction changes up to this
+moving_turn_rate_dps: 30    # ...turning the body at this rate (the wheel difference is capped by steer_max_frac)
+
+# Pivots (TURN, ended on the gyro)
+spin_preset: creep          # pivot speed (creep or slow; creep from 2026-11-17, tyre wear)
+spin_near_preset: creep     # ...or this with anything remembered within spin_near_mm of the car
+spin_near_mm: 400
+spin_margin_mm: 20          # a pivot must keep the car's swept outline this far from every remembered point
+spin_tof_margin_mm: 30      # ...and keep them this far beyond Tier 0's threshold in the ToF's view mid-spin; the live
+                            # ToF (all 8 columns) under the threshold + this: back up first. The threshold mirrors the
+                            # ESP32's for the TURN (gohome.pivot_tier0_mm: HELLO t0x / slide / t0lat, the measured wheel's
+                            # start overshoot from wheels.yaml pivot_overshoot_mm_s): set C creep 238 + 30 = 268
+near_pivot_tof_mm: 300      # a pivot starting with the ToF (all 8 columns) under this (leaving a dock): turn toward the
+near_pivot_side_mm: 15      # ...side whose columns read farther (l against r, by at least this), when the plan allows
+near_pivot_extra_deg: 120   # ...either way: the long way round costs at most this many degrees more (and is <= 270)
+pivot_extra_deg: 4          # going round something from a standstill: turn once to the lane plus this, then drive
+search_step_deg: 40         # nothing clear in view: pivot this far toward the side kept (else the goal's) and look
+search_max_deg: 360         # pivoted this far looking: a dead end
+back_mm: 120                # boxed in (cannot pivot): back up this far, once per obstacle (the ESP32 caps it)
+back_again_mm: 300          # ...again from the same obstacle once the car has driven this far since its back-up (going round it, not rocking in place)
+
+# Memory: what the car remembers (odometry frame)
+cell_mm: 30                 # one point per cell this size
+merge_mm: 150               # points this close belong to the same obstacle
+memory_travel_mm: 2000      # a point is forgotten after this much driving since it was last seen...
+memory_range_mm: 1500       # ...or further than this from the car...
+memory_behind_mm: 400       # ...or more than this behind the rear axle
+floor_cut_mm: 25            # a ToF hit lower than this above the floor is the floor, not an obstacle
+grid_hz: 5                  # ToF grids a second while driving (the TOF line's centre comes every tick)
+
+# Finish: hand over to go_to_tag (its DOCK final), still moving
+handoff_gap_mm: 800         # the home tag seen, its gap under this...
+handoff_bearing_deg: 6      # ...lined up within this...
+face_tol_mm: 150            # ...and the ToF centre not nearer than the camera's gap minus this (or a quarter of it)
+blind_stop_mm: 450          # not ready to hand over: stop this far out, line up (at most twice), wait for a sighting
+tag_wait_s: 1.5
+
+# Home not in view at the start: pivot in steps looking for the home tag
+find_step_deg: 45
+find_wait_s: 0.8            # wait this long after each step for a sighting
+find_max_deg: 360
+find_min_step_deg: 15       # a find_step_deg pivot blocked both ways: try this smaller step either way first
+find_backs_max: 2           # then back up (the ESP32 caps it at 150 mm) and look again, at most this often while
+                            # looking round; dead_end only after that (2026-11-22: it gave up at the couch, 5 mm)
+
+# Give up
+no_progress_s: 45           # no progress_step_mm gained toward home in this long...
+no_progress_mm: 2500        # ...or in this much driving: stop, why no_progress
+progress_step_mm: 150
+timeout_s: 180              # the whole go_home, at most
+tier0_max: 2                # Tier 0 stops survived (each is a fresh look, then a pivot or one back-up); one more: stop
+say_min_s: 6                # spoken events at most this often (not counting the last one)

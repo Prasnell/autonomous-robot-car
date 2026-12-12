@@ -1,0 +1,8 @@
+# The landmark review page (pi/tools/landmark_review.py, read at its start). Confidence: navigation.yaml
+# high_confidence decides which landmarks open first and which sit in the collapsed low-confidence list.
+http_port: 8093  # Laptop browser: http://<pi>.local:8093 (the joystick page is 8092)
+key_terms: [couch, sofa, island, fireplace, piano, console table, side table, coffee table, room divider, bookshelf,
+            bookcase, tv, television, dining table, armchair, desk, bed, cabinet, sideboard, refrigerator, fridge,
+            stairs, door, chair]  # Labels containing any of these are the "key" landmarks, listed first in each zone
+far_sighting_mm: 5000  # Flag a kept landmark's sighting from a place in another zone further away than this (2026-11-23: a cabinet's sighting from the living room was of the room divider, 6.6 m)
+ray_disagree_mm: 600  # ...or whose ray passes further than this from the landmark's position (stage 6 associates rays within 700)

@@ -1,0 +1,8 @@
+# The robot stack on any Python 3.11+ (robotd, the tools, the tests, the fake ESP32). On the Pi these usually come
+# from the system (apt: python3-serial python3-yaml python3-numpy python3-opencv python3-pil); elsewhere:
+#   python3 -m venv ~/venvs/robot && ~/venvs/robot/bin/pip install -r pi/requirements-pi.txt -r pi/requirements-robot.txt
+pyserial>=3.5
+PyYAML>=6.0
+numpy>=2.0,<3
+opencv-python-headless>=4.10,<5     # cv2 with ArUco / AprilTag (36h11) detection
+Pillow>=10

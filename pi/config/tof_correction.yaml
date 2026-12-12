@@ -1,0 +1,14 @@
+# ToF range correction on the Pi only (docs/tof_far_range.md), written by pi/tools/tof_scale.py --save from the
+# calibration day's wall readings: true = k x reading + b, for the TOF centre reading (c) inside valid_mm.
+# Used for distance ESTIMATES (object distances in scan_360 / approach_object, robot/vision.py). Never for Tier 0
+# (the ESP32 compares its own raw readings) and never for the Pi's clearance checks (they keep the raw, shorter
+# reading: the safe side). measured: false means identity (not measured yet).
+measured: true
+k: 1.08787
+b: -19.8
+valid_mm:
+- 261
+- 2217
+run: 20261031-090000-tofscale
+date: '2026-10-31'
+worst_residual_mm: 4.7

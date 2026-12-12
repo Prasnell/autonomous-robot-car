@@ -1,0 +1,4675 @@
+{
+ "schema": "house-graph/1",
+ "version": 1,
+ "updated": "2026-01-01T10:00:00+00:00",
+ "frame": "home_tag",
+ "session": "20260101-090000",
+ "synthetic": "pi/fixtures/make_house.py: a made-up house for the tests",
+ "zones": [
+  {
+   "id": "z1",
+   "name": "living room",
+   "places": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p18",
+    "p19",
+    "p20"
+   ],
+   "source": "votes_and_overrides"
+  },
+  {
+   "id": "z2",
+   "name": "hallway",
+   "places": [
+    "p08",
+    "p09",
+    "p17"
+   ],
+   "source": "votes_and_overrides"
+  },
+  {
+   "id": "z3",
+   "name": "kitchen",
+   "places": [
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16"
+   ],
+   "source": "votes_and_overrides"
+  }
+ ],
+ "places": [
+  {
+   "id": "p01",
+   "session": "20260101-090000",
+   "t": 60000,
+   "t_end": 69000,
+   "pose": [
+    800,
+    0,
+    -14.0
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p01/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      -180.0
+     ],
+     "t": 60000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p01/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      120.0
+     ],
+     "t": 61000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p01/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      60.0
+     ],
+     "t": 62000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p01/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      0.0
+     ],
+     "t": 63000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p01/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      -60.0
+     ],
+     "t": 64000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p01/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      0,
+      -120.0
+     ],
+     "t": 65000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p02",
+   "session": "20260101-090000",
+   "t": 100000,
+   "t_end": 109000,
+   "pose": [
+    2400,
+    -400,
+    -84.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p02/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      -180.0
+     ],
+     "t": 100000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p02/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      120.0
+     ],
+     "t": 101000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p02/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      60.0
+     ],
+     "t": 102000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p02/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      0.0
+     ],
+     "t": 103000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p02/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      -60.0
+     ],
+     "t": 104000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p02/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      -400,
+      -120.0
+     ],
+     "t": 105000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p03",
+   "session": "20260101-090000",
+   "t": 140000,
+   "t_end": 149000,
+   "pose": [
+    2600,
+    -2500,
+    86.0
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p03/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      -180.0
+     ],
+     "t": 140000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p03/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      120.0
+     ],
+     "t": 141000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p03/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      60.0
+     ],
+     "t": 142000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p03/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      0.0
+     ],
+     "t": 143000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p03/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      -60.0
+     ],
+     "t": 144000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p03/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -2500,
+      -120.0
+     ],
+     "t": 145000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p04",
+   "session": "20260101-090000",
+   "t": 180000,
+   "t_end": 189000,
+   "pose": [
+    2750,
+    -350,
+    -19.4
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p04/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      -180.0
+     ],
+     "t": 180000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p04/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      120.0
+     ],
+     "t": 181000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p04/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      60.0
+     ],
+     "t": 182000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p04/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      0.0
+     ],
+     "t": 183000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p04/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      -60.0
+     ],
+     "t": 184000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p04/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2750,
+      -350,
+      -120.0
+     ],
+     "t": 185000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p05",
+   "session": "20260101-090000",
+   "t": 220000,
+   "t_end": 229000,
+   "pose": [
+    4600,
+    -1000,
+    65.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p05/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      -180.0
+     ],
+     "t": 220000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p05/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      120.0
+     ],
+     "t": 221000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p05/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      60.0
+     ],
+     "t": 222000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p05/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      0.0
+     ],
+     "t": 223000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p05/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      -60.0
+     ],
+     "t": 224000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p05/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4600,
+      -1000,
+      -120.0
+     ],
+     "t": 225000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p06",
+   "session": "20260101-090000",
+   "t": 260000,
+   "t_end": 269000,
+   "pose": [
+    5600,
+    1200,
+    111.8
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p06/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      -180.0
+     ],
+     "t": 260000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p06/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      120.0
+     ],
+     "t": 261000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p06/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      60.0
+     ],
+     "t": 262000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p06/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      0.0
+     ],
+     "t": 263000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p06/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      -60.0
+     ],
+     "t": 264000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p06/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5600,
+      1200,
+      -120.0
+     ],
+     "t": 265000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p07",
+   "session": "20260101-090000",
+   "t": 300000,
+   "t_end": 309000,
+   "pose": [
+    5000,
+    2700,
+    35.8
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p07/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      -180.0
+     ],
+     "t": 300000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p07/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      120.0
+     ],
+     "t": 301000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p07/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      60.0
+     ],
+     "t": 302000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p07/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      0.0
+     ],
+     "t": 303000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p07/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      -60.0
+     ],
+     "t": 304000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p07/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      2700,
+      -120.0
+     ],
+     "t": 305000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p08",
+   "session": "20260101-090000",
+   "t": 340000,
+   "t_end": 349000,
+   "pose": [
+    6800,
+    4000,
+    90.0
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p08/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      -180.0
+     ],
+     "t": 340000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p08/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      120.0
+     ],
+     "t": 341000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p08/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      60.0
+     ],
+     "t": 342000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p08/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      0.0
+     ],
+     "t": 343000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p08/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      -60.0
+     ],
+     "t": 344000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p08/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      4000,
+      -120.0
+     ],
+     "t": 345000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p09",
+   "session": "20260101-090000",
+   "t": 380000,
+   "t_end": 389000,
+   "pose": [
+    6800,
+    8000,
+    136.5
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p09/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      -180.0
+     ],
+     "t": 380000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p09/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      120.0
+     ],
+     "t": 381000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p09/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      60.0
+     ],
+     "t": 382000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p09/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      0.0
+     ],
+     "t": 383000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p09/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      -60.0
+     ],
+     "t": 384000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p09/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      6800,
+      8000,
+      -120.0
+     ],
+     "t": 385000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p10",
+   "session": "20260101-090000",
+   "t": 420000,
+   "t_end": 429000,
+   "pose": [
+    4800,
+    9900,
+    83.3
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p10/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      -180.0
+     ],
+     "t": 420000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p10/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      120.0
+     ],
+     "t": 421000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p10/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      60.0
+     ],
+     "t": 422000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p10/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      0.0
+     ],
+     "t": 423000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p10/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      -60.0
+     ],
+     "t": 424000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p10/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      9900,
+      -120.0
+     ],
+     "t": 425000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p11",
+   "session": "20260101-090000",
+   "t": 460000,
+   "t_end": 469000,
+   "pose": [
+    5000,
+    11600,
+    -164.9
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p11/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      -180.0
+     ],
+     "t": 460000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p11/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      120.0
+     ],
+     "t": 461000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p11/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      60.0
+     ],
+     "t": 462000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p11/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      0.0
+     ],
+     "t": 463000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p11/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      -60.0
+     ],
+     "t": 464000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p11/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5000,
+      11600,
+      -120.0
+     ],
+     "t": 465000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p12",
+   "session": "20260101-090000",
+   "t": 500000,
+   "t_end": 509000,
+   "pose": [
+    2400,
+    10900,
+    -150.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p12/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      -180.0
+     ],
+     "t": 500000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p12/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      120.0
+     ],
+     "t": 501000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p12/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      60.0
+     ],
+     "t": 502000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p12/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      0.0
+     ],
+     "t": 503000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p12/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      -60.0
+     ],
+     "t": 504000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p12/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2400,
+      10900,
+      -120.0
+     ],
+     "t": 505000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p13",
+   "session": "20260101-090000",
+   "t": 540000,
+   "t_end": 549000,
+   "pose": [
+    800,
+    10000,
+    -70.7
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p13/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      -180.0
+     ],
+     "t": 540000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p13/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      120.0
+     ],
+     "t": 541000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p13/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      60.0
+     ],
+     "t": 542000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p13/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      0.0
+     ],
+     "t": 543000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p13/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      -60.0
+     ],
+     "t": 544000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p13/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      800,
+      10000,
+      -120.0
+     ],
+     "t": 545000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p14",
+   "session": "20260101-090000",
+   "t": 580000,
+   "t_end": 589000,
+   "pose": [
+    1500,
+    8000,
+    6.3
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p14/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      -180.0
+     ],
+     "t": 580000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p14/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      120.0
+     ],
+     "t": 581000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p14/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      60.0
+     ],
+     "t": 582000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p14/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      0.0
+     ],
+     "t": 583000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p14/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      -60.0
+     ],
+     "t": 584000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p14/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      1500,
+      8000,
+      -120.0
+     ],
+     "t": 585000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p15",
+   "session": "20260101-090000",
+   "t": 620000,
+   "t_end": 629000,
+   "pose": [
+    4200,
+    8300,
+    23.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p15/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      -180.0
+     ],
+     "t": 620000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p15/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      120.0
+     ],
+     "t": 621000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p15/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      60.0
+     ],
+     "t": 622000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p15/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      0.0
+     ],
+     "t": 623000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p15/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      -60.0
+     ],
+     "t": 624000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p15/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4200,
+      8300,
+      -120.0
+     ],
+     "t": 625000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p16",
+   "session": "20260101-090000",
+   "t": 660000,
+   "t_end": 669000,
+   "pose": [
+    5800,
+    9000,
+    -66.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p16/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      -180.0
+     ],
+     "t": 660000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p16/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      120.0
+     ],
+     "t": 661000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p16/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      60.0
+     ],
+     "t": 662000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p16/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      0.0
+     ],
+     "t": 663000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p16/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      -60.0
+     ],
+     "t": 664000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p16/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5800,
+      9000,
+      -120.0
+     ],
+     "t": 665000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p17",
+   "session": "20260101-090000",
+   "t": 700000,
+   "t_end": 709000,
+   "pose": [
+    7100,
+    6000,
+    -103.5
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p17/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      -180.0
+     ],
+     "t": 700000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p17/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      120.0
+     ],
+     "t": 701000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p17/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      60.0
+     ],
+     "t": 702000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p17/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      0.0
+     ],
+     "t": 703000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p17/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      -60.0
+     ],
+     "t": 704000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p17/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      7100,
+      6000,
+      -120.0
+     ],
+     "t": 705000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p18",
+   "session": "20260101-090000",
+   "t": 740000,
+   "t_end": 749000,
+   "pose": [
+    5900,
+    1000,
+    -114.6
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p18/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      -180.0
+     ],
+     "t": 740000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p18/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      120.0
+     ],
+     "t": 741000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p18/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      60.0
+     ],
+     "t": 742000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p18/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      0.0
+     ],
+     "t": 743000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p18/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      -60.0
+     ],
+     "t": 744000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p18/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      5900,
+      1000,
+      -120.0
+     ],
+     "t": 745000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p19",
+   "session": "20260101-090000",
+   "t": 780000,
+   "t_end": 789000,
+   "pose": [
+    4800,
+    -1400,
+    164.7
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p19/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      -180.0
+     ],
+     "t": 780000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p19/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      120.0
+     ],
+     "t": 781000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p19/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      60.0
+     ],
+     "t": 782000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p19/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      0.0
+     ],
+     "t": 783000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p19/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      -60.0
+     ],
+     "t": 784000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p19/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      4800,
+      -1400,
+      -120.0
+     ],
+     "t": 785000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  },
+  {
+   "id": "p20",
+   "session": "20260101-090000",
+   "t": 820000,
+   "t_end": 829000,
+   "pose": [
+    2600,
+    -800,
+    162.9
+   ],
+   "frame": "home",
+   "quality": {
+    "anchored": true,
+    "pose_src": "tag0",
+    "heading_src": "gyro"
+   },
+   "frames": [
+    {
+     "k": 0,
+     "file": "panoramas/p20/0.jpg",
+     "target_deg": -180.0,
+     "heading_deg": -180.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      -180.0
+     ],
+     "t": 820000
+    },
+    {
+     "k": 1,
+     "file": "panoramas/p20/1.jpg",
+     "target_deg": 120.0,
+     "heading_deg": 120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      120.0
+     ],
+     "t": 821000
+    },
+    {
+     "k": 2,
+     "file": "panoramas/p20/2.jpg",
+     "target_deg": 60.0,
+     "heading_deg": 60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      60.0
+     ],
+     "t": 822000
+    },
+    {
+     "k": 3,
+     "file": "panoramas/p20/3.jpg",
+     "target_deg": 0.0,
+     "heading_deg": 0.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      0.0
+     ],
+     "t": 823000
+    },
+    {
+     "k": 4,
+     "file": "panoramas/p20/4.jpg",
+     "target_deg": -60.0,
+     "heading_deg": -60.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      -60.0
+     ],
+     "t": 824000
+    },
+    {
+     "k": 5,
+     "file": "panoramas/p20/5.jpg",
+     "target_deg": -120.0,
+     "heading_deg": -120.0,
+     "err_deg": 0.0,
+     "pose": [
+      2600,
+      -800,
+      -120.0
+     ],
+     "t": 825000
+    }
+   ],
+   "tags_seen": [],
+   "max_err_deg": 0.5,
+   "elapsed_ms": 9000
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "lm01",
+   "label": "digital piano",
+   "x_mm": 3800.0,
+   "y_mm": 2000.0,
+   "kind": "fixed",
+   "conf": 0.85,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/2.jpg",
+     "point": [
+      500,
+      817
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/2.jpg",
+     "point": [
+      500,
+      521
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/2.jpg",
+     "point": [
+      500,
+      345
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/2.jpg",
+     "point": [
+      500,
+      447
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm02",
+   "label": "coffee table",
+   "x_mm": 1500.0,
+   "y_mm": -2700.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/4.jpg",
+     "point": [
+      500,
+      700
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/5.jpg",
+     "point": [
+      500,
+      415
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/0.jpg",
+     "point": [
+      500,
+      384
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/5.jpg",
+     "point": [
+      500,
+      494
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm03",
+   "label": "couch",
+   "x_mm": 4800.0,
+   "y_mm": -2000.0,
+   "kind": "fixed",
+   "conf": 0.9,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      817
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/4.jpg",
+     "point": [
+      500,
+      216
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/3.jpg",
+     "point": [
+      500,
+      365
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/4.jpg",
+     "point": [
+      500,
+      271
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm04",
+   "label": "armchair",
+   "x_mm": 2000.0,
+   "y_mm": -760.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/4.jpg",
+     "point": [
+      500,
+      183
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/5.jpg",
+     "point": [
+      500,
+      800
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/1.jpg",
+     "point": [
+      500,
+      652
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/0.jpg",
+     "point": [
+      500,
+      143
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm05",
+   "label": "desk",
+   "x_mm": 5800.0,
+   "y_mm": -1900.0,
+   "kind": "fixed",
+   "conf": 0.75,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      753
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/3.jpg",
+     "point": [
+      500,
+      789
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/3.jpg",
+     "point": [
+      500,
+      394
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/3.jpg",
+     "point": [
+      500,
+      824
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm06",
+   "label": "bookshelf",
+   "x_mm": 200.0,
+   "y_mm": 2600.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/1.jpg",
+     "point": [
+      500,
+      718
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/1.jpg",
+     "point": [
+      500,
+      445
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/1.jpg",
+     "point": [
+      500,
+      573
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/1.jpg",
+     "point": [
+      500,
+      392
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm07",
+   "label": "ceiling fan",
+   "x_mm": 2500.0,
+   "y_mm": 800.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      219
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/2.jpg",
+     "point": [
+      500,
+      203
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/1.jpg",
+     "point": [
+      500,
+      839
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/1.jpg",
+     "point": [
+      500,
+      745
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm08",
+   "label": "laptop",
+   "x_mm": 1000.0,
+   "y_mm": 2600.0,
+   "kind": "portable",
+   "conf": 0.5,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/2.jpg",
+     "point": [
+      500,
+      222
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/1.jpg",
+     "point": [
+      500,
+      577
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/1.jpg",
+     "point": [
+      500,
+      662
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/1.jpg",
+     "point": [
+      500,
+      510
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm09",
+   "label": "toy van",
+   "x_mm": 3000.0,
+   "y_mm": 1000.0,
+   "kind": "portable",
+   "conf": 0.4,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      233
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/2.jpg",
+     "point": [
+      500,
+      433
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/2.jpg",
+     "point": [
+      500,
+      250
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/2.jpg",
+     "point": [
+      500,
+      275
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm10",
+   "label": "light switch",
+   "x_mm": 0.0,
+   "y_mm": 1400.0,
+   "kind": "fixed",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/1.jpg",
+     "point": [
+      500,
+      521
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/1.jpg",
+     "point": [
+      500,
+      251
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/1.jpg",
+     "point": [
+      500,
+      475
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/1.jpg",
+     "point": [
+      500,
+      205
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm11",
+   "label": "side table",
+   "x_mm": 5300.0,
+   "y_mm": -300.0,
+   "kind": "fixed",
+   "conf": 0.4,
+   "low_confidence": true,
+   "uncertainty_mm": 900.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      562
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/3.jpg",
+     "point": [
+      500,
+      495
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/2.jpg",
+     "point": [
+      500,
+      757
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/3.jpg",
+     "point": [
+      500,
+      505
+     ],
+     "place": "p04"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm12",
+   "label": "room divider",
+   "x_mm": 3536.0,
+   "y_mm": 1556.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p18",
+    "p19"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p01/3.jpg",
+     "point": [
+      500,
+      182
+     ],
+     "place": "p01"
+    },
+    {
+     "file": "panoramas/p02/2.jpg",
+     "point": [
+      500,
+      520
+     ],
+     "place": "p02"
+    },
+    {
+     "file": "panoramas/p03/2.jpg",
+     "point": [
+      500,
+      323
+     ],
+     "place": "p03"
+    },
+    {
+     "file": "panoramas/p04/2.jpg",
+     "point": [
+      500,
+      426
+     ],
+     "place": "p04"
+    },
+    {
+     "file": "panoramas/p05/1.jpg",
+     "point": [
+      500,
+      606
+     ],
+     "place": "p05"
+    },
+    {
+     "file": "panoramas/p06/0.jpg",
+     "point": [
+      500,
+      636
+     ],
+     "place": "p06"
+    },
+    {
+     "file": "panoramas/p07/5.jpg",
+     "point": [
+      500,
+      781
+     ],
+     "place": "p07"
+    },
+    {
+     "file": "panoramas/p18/0.jpg",
+     "point": [
+      500,
+      675
+     ],
+     "place": "p18"
+    },
+    {
+     "file": "panoramas/p19/1.jpg",
+     "point": [
+      500,
+      598
+     ],
+     "place": "p19"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm13",
+   "label": "stairs",
+   "x_mm": 7700.0,
+   "y_mm": 6000.0,
+   "kind": "fixed",
+   "conf": 0.9,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p08",
+    "p09",
+    "p17"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p08/2.jpg",
+     "point": [
+      500,
+      448
+     ],
+     "place": "p08"
+    },
+    {
+     "file": "panoramas/p09/4.jpg",
+     "point": [
+      500,
+      588
+     ],
+     "place": "p09"
+    },
+    {
+     "file": "panoramas/p17/3.jpg",
+     "point": [
+      500,
+      518
+     ],
+     "place": "p17"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm14",
+   "label": "shoe rack",
+   "x_mm": 6200.0,
+   "y_mm": 5500.0,
+   "kind": "fixed",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p08",
+    "p09",
+    "p17"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p08/1.jpg",
+     "point": [
+      500,
+      620
+     ],
+     "place": "p08"
+    },
+    {
+     "file": "panoramas/p09/5.jpg",
+     "point": [
+      500,
+      324
+     ],
+     "place": "p09"
+    },
+    {
+     "file": "panoramas/p17/0.jpg",
+     "point": [
+      500,
+      151
+     ],
+     "place": "p17"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm15",
+   "label": "island",
+   "x_mm": 2400.0,
+   "y_mm": 9800.0,
+   "kind": "fixed",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p10/0.jpg",
+     "point": [
+      500,
+      489
+     ],
+     "place": "p10"
+    },
+    {
+     "file": "panoramas/p11/5.jpg",
+     "point": [
+      500,
+      808
+     ],
+     "place": "p11"
+    },
+    {
+     "file": "panoramas/p12/4.jpg",
+     "point": [
+      500,
+      891
+     ],
+     "place": "p12"
+    },
+    {
+     "file": "panoramas/p13/3.jpg",
+     "point": [
+      500,
+      607
+     ],
+     "place": "p13"
+    },
+    {
+     "file": "panoramas/p14/2.jpg",
+     "point": [
+      500,
+      476
+     ],
+     "place": "p14"
+    },
+    {
+     "file": "panoramas/p15/1.jpg",
+     "point": [
+      500,
+      280
+     ],
+     "place": "p15"
+    }
+   ],
+   "notes": [
+    "kitchen island"
+   ]
+  },
+  {
+   "id": "lm16",
+   "label": "cabinet",
+   "x_mm": 1200.0,
+   "y_mm": 7300.0,
+   "kind": "fixed",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p05",
+    "p14"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p05/1.jpg",
+     "point": [
+      500,
+      606
+     ],
+     "place": "p05"
+    },
+    {
+     "file": "panoramas/p14/5.jpg",
+     "point": [
+      500,
+      421
+     ],
+     "place": "p14"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm17",
+   "label": "dining table",
+   "x_mm": 1300.0,
+   "y_mm": 9100.0,
+   "kind": "fixed",
+   "conf": 0.8,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p10",
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p10/0.jpg",
+     "point": [
+      500,
+      369
+     ],
+     "place": "p10"
+    },
+    {
+     "file": "panoramas/p11/5.jpg",
+     "point": [
+      500,
+      810
+     ],
+     "place": "p11"
+    },
+    {
+     "file": "panoramas/p12/5.jpg",
+     "point": [
+      500,
+      535
+     ],
+     "place": "p12"
+    },
+    {
+     "file": "panoramas/p13/4.jpg",
+     "point": [
+      500,
+      531
+     ],
+     "place": "p13"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm18",
+   "label": "chair",
+   "x_mm": 2000.0,
+   "y_mm": 8700.0,
+   "kind": "portable",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p14",
+    "p15"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p14/2.jpg",
+     "point": [
+      500,
+      595
+     ],
+     "place": "p14"
+    },
+    {
+     "file": "panoramas/p15/0.jpg",
+     "point": [
+      500,
+      642
+     ],
+     "place": "p15"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm19",
+   "label": "wooden chair",
+   "x_mm": 2000.0,
+   "y_mm": 8700.0,
+   "kind": "portable",
+   "conf": 0.7,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p14",
+    "p13"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p14/2.jpg",
+     "point": [
+      500,
+      595
+     ],
+     "place": "p14"
+    },
+    {
+     "file": "panoramas/p13/4.jpg",
+     "point": [
+      500,
+      363
+     ],
+     "place": "p13"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm20",
+   "label": "couch",
+   "x_mm": 3800.0,
+   "y_mm": 12500.0,
+   "kind": "fixed",
+   "conf": 0.85,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p10",
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p10/1.jpg",
+     "point": [
+      500,
+      624
+     ],
+     "place": "p10"
+    },
+    {
+     "file": "panoramas/p11/1.jpg",
+     "point": [
+      500,
+      236
+     ],
+     "place": "p11"
+    },
+    {
+     "file": "panoramas/p12/2.jpg",
+     "point": [
+      500,
+      653
+     ],
+     "place": "p12"
+    },
+    {
+     "file": "panoramas/p13/2.jpg",
+     "point": [
+      500,
+      749
+     ],
+     "place": "p13"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm21",
+   "label": "refrigerator",
+   "x_mm": 500.0,
+   "y_mm": 11800.0,
+   "kind": "fixed",
+   "conf": 0.85,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p10",
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p10/0.jpg",
+     "point": [
+      500,
+      787
+     ],
+     "place": "p10"
+    },
+    {
+     "file": "panoramas/p11/0.jpg",
+     "point": [
+      500,
+      547
+     ],
+     "place": "p11"
+    },
+    {
+     "file": "panoramas/p12/0.jpg",
+     "point": [
+      500,
+      816
+     ],
+     "place": "p12"
+    },
+    {
+     "file": "panoramas/p13/1.jpg",
+     "point": [
+      500,
+      765
+     ],
+     "place": "p13"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lm22",
+   "label": "dish rack",
+   "x_mm": 300.0,
+   "y_mm": 11000.0,
+   "kind": "portable",
+   "conf": 0.6,
+   "low_confidence": false,
+   "uncertainty_mm": 250.0,
+   "position_method": "triangulated",
+   "seen_from": [
+    "p10",
+    "p11",
+    "p12",
+    "p13"
+   ],
+   "source": "vlm",
+   "source_frames": [
+    {
+     "file": "panoramas/p10/0.jpg",
+     "point": [
+      500,
+      676
+     ],
+     "place": "p10"
+    },
+    {
+     "file": "panoramas/p11/0.jpg",
+     "point": [
+      500,
+      434
+     ],
+     "place": "p11"
+    },
+    {
+     "file": "panoramas/p12/0.jpg",
+     "point": [
+      500,
+      551
+     ],
+     "place": "p12"
+    },
+    {
+     "file": "panoramas/p13/1.jpg",
+     "point": [
+      500,
+      563
+     ],
+     "place": "p13"
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "tags": [
+  {
+   "id": 10,
+   "role": "home",
+   "x_mm": 0,
+   "y_mm": 0,
+   "heading_deg": 0,
+   "learned": "origin"
+  },
+  {
+   "id": 11,
+   "role": "anchor",
+   "x_mm": 3000,
+   "y_mm": -3200,
+   "heading_deg": 90,
+   "learned": "estimated"
+  },
+  {
+   "id": 12,
+   "role": "anchor",
+   "x_mm": 7900,
+   "y_mm": 7000,
+   "heading_deg": 180,
+   "learned": "estimated"
+  },
+  {
+   "id": 13,
+   "role": "anchor",
+   "x_mm": 3300,
+   "y_mm": 10100,
+   "heading_deg": 0,
+   "learned": "estimated"
+  }
+ ],
+ "ball_sightings": [],
+ "edges": [
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm01"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm01",
+   "bearing_deg": 33.7,
+   "dist_mm": 3606
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm01",
+   "bearing_deg": 59.7,
+   "dist_mm": 2778
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm01",
+   "bearing_deg": 75.1,
+   "dist_mm": 4657
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm01",
+   "bearing_deg": 65.9,
+   "dist_mm": 2574
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm02"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm02",
+   "bearing_deg": -75.5,
+   "dist_mm": 2789
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm02",
+   "bearing_deg": -111.4,
+   "dist_mm": 2470
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm02",
+   "bearing_deg": -169.7,
+   "dist_mm": 1118
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm02",
+   "bearing_deg": -118.0,
+   "dist_mm": 2662
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm03"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm03",
+   "bearing_deg": -26.6,
+   "dist_mm": 4472
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm03",
+   "bearing_deg": -33.7,
+   "dist_mm": 2884
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm03",
+   "bearing_deg": 12.8,
+   "dist_mm": 2256
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm03",
+   "bearing_deg": -38.8,
+   "dist_mm": 2632
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm04"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm04",
+   "bearing_deg": -32.3,
+   "dist_mm": 1420
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm04",
+   "bearing_deg": -138.0,
+   "dist_mm": 538
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm04",
+   "bearing_deg": 109.0,
+   "dist_mm": 1841
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm04",
+   "bearing_deg": -151.3,
+   "dist_mm": 855
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm05"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm05",
+   "bearing_deg": -20.8,
+   "dist_mm": 5349
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm05",
+   "bearing_deg": -23.8,
+   "dist_mm": 3716
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm05",
+   "bearing_deg": 10.6,
+   "dist_mm": 3256
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm05",
+   "bearing_deg": -26.9,
+   "dist_mm": 3421
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm06"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm06",
+   "bearing_deg": 103.0,
+   "dist_mm": 2668
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm06",
+   "bearing_deg": 126.3,
+   "dist_mm": 3720
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm06",
+   "bearing_deg": 115.2,
+   "dist_mm": 5636
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm06",
+   "bearing_deg": 130.8,
+   "dist_mm": 3899
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm07"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm07",
+   "bearing_deg": 25.2,
+   "dist_mm": 1879
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm07",
+   "bearing_deg": 85.2,
+   "dist_mm": 1204
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm07",
+   "bearing_deg": 91.7,
+   "dist_mm": 3302
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm07",
+   "bearing_deg": 102.3,
+   "dist_mm": 1177
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm08"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm08",
+   "bearing_deg": 85.6,
+   "dist_mm": 2608
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm08",
+   "bearing_deg": 115.0,
+   "dist_mm": 3311
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm08",
+   "bearing_deg": 107.4,
+   "dist_mm": 5345
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm08",
+   "bearing_deg": 120.7,
+   "dist_mm": 3430
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm09"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm09",
+   "bearing_deg": 24.4,
+   "dist_mm": 2417
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm09",
+   "bearing_deg": 66.8,
+   "dist_mm": 1523
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm09",
+   "bearing_deg": 83.5,
+   "dist_mm": 3523
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm09",
+   "bearing_deg": 79.5,
+   "dist_mm": 1373
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm10"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm10",
+   "bearing_deg": 119.7,
+   "dist_mm": 1612
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm10",
+   "bearing_deg": 143.1,
+   "dist_mm": 3000
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm10",
+   "bearing_deg": 123.7,
+   "dist_mm": 4687
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm10",
+   "bearing_deg": 147.5,
+   "dist_mm": 3260
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm11"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm11",
+   "bearing_deg": -3.8,
+   "dist_mm": 4510
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm11",
+   "bearing_deg": 2.0,
+   "dist_mm": 2902
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm11",
+   "bearing_deg": 39.2,
+   "dist_mm": 3483
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm11",
+   "bearing_deg": 1.1,
+   "dist_mm": 2550
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "lm12"
+  },
+  {
+   "kind": "sees",
+   "from": "p01",
+   "to": "lm12",
+   "bearing_deg": 29.6,
+   "dist_mm": 3148
+  },
+  {
+   "kind": "sees",
+   "from": "p02",
+   "to": "lm12",
+   "bearing_deg": 59.9,
+   "dist_mm": 2262
+  },
+  {
+   "kind": "sees",
+   "from": "p03",
+   "to": "lm12",
+   "bearing_deg": 77.0,
+   "dist_mm": 4163
+  },
+  {
+   "kind": "sees",
+   "from": "p04",
+   "to": "lm12",
+   "bearing_deg": 67.6,
+   "dist_mm": 2062
+  },
+  {
+   "kind": "sees",
+   "from": "p05",
+   "to": "lm12",
+   "bearing_deg": 112.6,
+   "dist_mm": 2769
+  },
+  {
+   "kind": "sees",
+   "from": "p06",
+   "to": "lm12",
+   "bearing_deg": 170.2,
+   "dist_mm": 2094
+  },
+  {
+   "kind": "sees",
+   "from": "p07",
+   "to": "lm12",
+   "bearing_deg": -142.0,
+   "dist_mm": 1858
+  },
+  {
+   "kind": "sees",
+   "from": "p18",
+   "to": "lm12",
+   "bearing_deg": 166.8,
+   "dist_mm": 2429
+  },
+  {
+   "kind": "sees",
+   "from": "p19",
+   "to": "lm12",
+   "bearing_deg": 113.2,
+   "dist_mm": 3215
+  },
+  {
+   "kind": "contains",
+   "from": "z2",
+   "to": "lm13"
+  },
+  {
+   "kind": "sees",
+   "from": "p08",
+   "to": "lm13",
+   "bearing_deg": 65.8,
+   "dist_mm": 2193
+  },
+  {
+   "kind": "sees",
+   "from": "p09",
+   "to": "lm13",
+   "bearing_deg": -65.8,
+   "dist_mm": 2193
+  },
+  {
+   "kind": "sees",
+   "from": "p17",
+   "to": "lm13",
+   "bearing_deg": 0.0,
+   "dist_mm": 600
+  },
+  {
+   "kind": "contains",
+   "from": "z2",
+   "to": "lm14"
+  },
+  {
+   "kind": "sees",
+   "from": "p08",
+   "to": "lm14",
+   "bearing_deg": 111.8,
+   "dist_mm": 1616
+  },
+  {
+   "kind": "sees",
+   "from": "p09",
+   "to": "lm14",
+   "bearing_deg": -103.5,
+   "dist_mm": 2571
+  },
+  {
+   "kind": "sees",
+   "from": "p17",
+   "to": "lm14",
+   "bearing_deg": -150.9,
+   "dist_mm": 1030
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm15"
+  },
+  {
+   "kind": "sees",
+   "from": "p10",
+   "to": "lm15",
+   "bearing_deg": -177.6,
+   "dist_mm": 2402
+  },
+  {
+   "kind": "sees",
+   "from": "p11",
+   "to": "lm15",
+   "bearing_deg": -145.3,
+   "dist_mm": 3162
+  },
+  {
+   "kind": "sees",
+   "from": "p12",
+   "to": "lm15",
+   "bearing_deg": -90.0,
+   "dist_mm": 1100
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm15",
+   "bearing_deg": -7.1,
+   "dist_mm": 1612
+  },
+  {
+   "kind": "sees",
+   "from": "p14",
+   "to": "lm15",
+   "bearing_deg": 63.4,
+   "dist_mm": 2012
+  },
+  {
+   "kind": "sees",
+   "from": "p15",
+   "to": "lm15",
+   "bearing_deg": 140.2,
+   "dist_mm": 2343
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm16"
+  },
+  {
+   "kind": "sees",
+   "from": "p05",
+   "to": "lm16",
+   "bearing_deg": 112.3,
+   "dist_mm": 8969
+  },
+  {
+   "kind": "sees",
+   "from": "p14",
+   "to": "lm16",
+   "bearing_deg": -113.2,
+   "dist_mm": 762
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm17"
+  },
+  {
+   "kind": "sees",
+   "from": "p10",
+   "to": "lm17",
+   "bearing_deg": -167.1,
+   "dist_mm": 3590
+  },
+  {
+   "kind": "sees",
+   "from": "p11",
+   "to": "lm17",
+   "bearing_deg": -146.0,
+   "dist_mm": 4465
+  },
+  {
+   "kind": "sees",
+   "from": "p12",
+   "to": "lm17",
+   "bearing_deg": -121.4,
+   "dist_mm": 2110
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm17",
+   "bearing_deg": -60.9,
+   "dist_mm": 1030
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm18"
+  },
+  {
+   "kind": "sees",
+   "from": "p14",
+   "to": "lm18",
+   "bearing_deg": 54.5,
+   "dist_mm": 860
+  },
+  {
+   "kind": "sees",
+   "from": "p15",
+   "to": "lm18",
+   "bearing_deg": 169.7,
+   "dist_mm": 2236
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm19"
+  },
+  {
+   "kind": "sees",
+   "from": "p14",
+   "to": "lm19",
+   "bearing_deg": 54.5,
+   "dist_mm": 860
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm19",
+   "bearing_deg": -47.3,
+   "dist_mm": 1769
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm20"
+  },
+  {
+   "kind": "sees",
+   "from": "p10",
+   "to": "lm20",
+   "bearing_deg": 111.0,
+   "dist_mm": 2786
+  },
+  {
+   "kind": "sees",
+   "from": "p11",
+   "to": "lm20",
+   "bearing_deg": 143.1,
+   "dist_mm": 1500
+  },
+  {
+   "kind": "sees",
+   "from": "p12",
+   "to": "lm20",
+   "bearing_deg": 48.8,
+   "dist_mm": 2126
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm20",
+   "bearing_deg": 39.8,
+   "dist_mm": 3905
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm21"
+  },
+  {
+   "kind": "sees",
+   "from": "p10",
+   "to": "lm21",
+   "bearing_deg": 156.2,
+   "dist_mm": 4701
+  },
+  {
+   "kind": "sees",
+   "from": "p11",
+   "to": "lm21",
+   "bearing_deg": 177.5,
+   "dist_mm": 4504
+  },
+  {
+   "kind": "sees",
+   "from": "p12",
+   "to": "lm21",
+   "bearing_deg": 154.7,
+   "dist_mm": 2102
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm21",
+   "bearing_deg": 99.5,
+   "dist_mm": 1825
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "lm22"
+  },
+  {
+   "kind": "sees",
+   "from": "p10",
+   "to": "lm22",
+   "bearing_deg": 166.3,
+   "dist_mm": 4632
+  },
+  {
+   "kind": "sees",
+   "from": "p11",
+   "to": "lm22",
+   "bearing_deg": -172.7,
+   "dist_mm": 4738
+  },
+  {
+   "kind": "sees",
+   "from": "p12",
+   "to": "lm22",
+   "bearing_deg": 177.3,
+   "dist_mm": 2102
+  },
+  {
+   "kind": "sees",
+   "from": "p13",
+   "to": "lm22",
+   "bearing_deg": 116.6,
+   "dist_mm": 1118
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p01"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p02"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p03"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p04"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p05"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p06"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p07"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p18"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p19"
+  },
+  {
+   "kind": "contains",
+   "from": "z1",
+   "to": "p20"
+  },
+  {
+   "kind": "contains",
+   "from": "z2",
+   "to": "p08"
+  },
+  {
+   "kind": "contains",
+   "from": "z2",
+   "to": "p09"
+  },
+  {
+   "kind": "contains",
+   "from": "z2",
+   "to": "p17"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p10"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p11"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p12"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p13"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p14"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p15"
+  },
+  {
+   "kind": "contains",
+   "from": "z3",
+   "to": "p16"
+  },
+  {
+   "kind": "trail",
+   "from": "p01",
+   "to": "p02",
+   "length_mm": 1649,
+   "duration_s": 11.0,
+   "polyline": [
+    [
+     1200,
+     -100
+    ],
+    [
+     1600,
+     -200
+    ],
+    [
+     2000,
+     -300
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p02",
+   "to": "p03",
+   "length_mm": 2110,
+   "duration_s": 14.1,
+   "polyline": [
+    [
+     2440,
+     -820
+    ],
+    [
+     2480,
+     -1240
+    ],
+    [
+     2520,
+     -1660
+    ],
+    [
+     2560,
+     -2080
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p03",
+   "to": "p04",
+   "length_mm": 2155,
+   "duration_s": 14.4,
+   "polyline": [
+    [
+     2630,
+     -2070
+    ],
+    [
+     2660,
+     -1640
+    ],
+    [
+     2690,
+     -1210
+    ],
+    [
+     2720,
+     -780
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p04",
+   "to": "p05",
+   "length_mm": 1961,
+   "duration_s": 13.1,
+   "polyline": [
+    [
+     3120,
+     -480
+    ],
+    [
+     3490,
+     -610
+    ],
+    [
+     3860,
+     -740
+    ],
+    [
+     4230,
+     -870
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p05",
+   "to": "p06",
+   "length_mm": 2417,
+   "duration_s": 16.1,
+   "polyline": [
+    [
+     4767,
+     -633
+    ],
+    [
+     4933,
+     -267
+    ],
+    [
+     5100,
+     100
+    ],
+    [
+     5267,
+     467
+    ],
+    [
+     5433,
+     833
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p06",
+   "to": "p07",
+   "length_mm": 1616,
+   "duration_s": 10.8,
+   "polyline": [
+    [
+     5450,
+     1575
+    ],
+    [
+     5300,
+     1950
+    ],
+    [
+     5150,
+     2325
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p07",
+   "to": "p08",
+   "length_mm": 2220,
+   "duration_s": 14.8,
+   "polyline": [
+    [
+     5300,
+     2917
+    ],
+    [
+     5600,
+     3133
+    ],
+    [
+     5900,
+     3350
+    ],
+    [
+     6200,
+     3567
+    ],
+    [
+     6500,
+     3783
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p08",
+   "to": "p09",
+   "length_mm": 4000,
+   "duration_s": 26.7,
+   "polyline": [
+    [
+     6800,
+     4400
+    ],
+    [
+     6800,
+     4800
+    ],
+    [
+     6800,
+     5200
+    ],
+    [
+     6800,
+     5600
+    ],
+    [
+     6800,
+     6000
+    ],
+    [
+     6800,
+     6400
+    ],
+    [
+     6800,
+     6800
+    ],
+    [
+     6800,
+     7200
+    ],
+    [
+     6800,
+     7600
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p09",
+   "to": "p10",
+   "length_mm": 2759,
+   "duration_s": 18.4,
+   "polyline": [
+    [
+     6514,
+     8271
+    ],
+    [
+     6229,
+     8543
+    ],
+    [
+     5943,
+     8814
+    ],
+    [
+     5657,
+     9086
+    ],
+    [
+     5371,
+     9357
+    ],
+    [
+     5086,
+     9629
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p10",
+   "to": "p11",
+   "length_mm": 1712,
+   "duration_s": 11.4,
+   "polyline": [
+    [
+     4850,
+     10325
+    ],
+    [
+     4900,
+     10750
+    ],
+    [
+     4950,
+     11175
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p11",
+   "to": "p12",
+   "length_mm": 2693,
+   "duration_s": 18.0,
+   "polyline": [
+    [
+     4629,
+     11500
+    ],
+    [
+     4257,
+     11400
+    ],
+    [
+     3886,
+     11300
+    ],
+    [
+     3514,
+     11200
+    ],
+    [
+     3143,
+     11100
+    ],
+    [
+     2771,
+     11000
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p12",
+   "to": "p13",
+   "length_mm": 1836,
+   "duration_s": 12.2,
+   "polyline": [
+    [
+     2080,
+     10720
+    ],
+    [
+     1760,
+     10540
+    ],
+    [
+     1440,
+     10360
+    ],
+    [
+     1120,
+     10180
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p13",
+   "to": "p14",
+   "length_mm": 2119,
+   "duration_s": 14.1,
+   "polyline": [
+    [
+     940,
+     9600
+    ],
+    [
+     1080,
+     9200
+    ],
+    [
+     1220,
+     8800
+    ],
+    [
+     1360,
+     8400
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p14",
+   "to": "p15",
+   "length_mm": 2717,
+   "duration_s": 18.1,
+   "polyline": [
+    [
+     1886,
+     8043
+    ],
+    [
+     2271,
+     8086
+    ],
+    [
+     2657,
+     8129
+    ],
+    [
+     3043,
+     8171
+    ],
+    [
+     3429,
+     8214
+    ],
+    [
+     3814,
+     8257
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p15",
+   "to": "p16",
+   "length_mm": 1746,
+   "duration_s": 11.6,
+   "polyline": [
+    [
+     4600,
+     8475
+    ],
+    [
+     5000,
+     8650
+    ],
+    [
+     5400,
+     8825
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p16",
+   "to": "p17",
+   "length_mm": 3270,
+   "duration_s": 21.8,
+   "polyline": [
+    [
+     5962,
+     8625
+    ],
+    [
+     6125,
+     8250
+    ],
+    [
+     6288,
+     7875
+    ],
+    [
+     6450,
+     7500
+    ],
+    [
+     6612,
+     7125
+    ],
+    [
+     6775,
+     6750
+    ],
+    [
+     6938,
+     6375
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p17",
+   "to": "p18",
+   "length_mm": 5142,
+   "duration_s": 34.3,
+   "polyline": [
+    [
+     7008,
+     5615
+    ],
+    [
+     6915,
+     5231
+    ],
+    [
+     6823,
+     4846
+    ],
+    [
+     6731,
+     4462
+    ],
+    [
+     6638,
+     4077
+    ],
+    [
+     6546,
+     3692
+    ],
+    [
+     6454,
+     3308
+    ],
+    [
+     6362,
+     2923
+    ],
+    [
+     6269,
+     2538
+    ],
+    [
+     6177,
+     2154
+    ],
+    [
+     6085,
+     1769
+    ],
+    [
+     5992,
+     1385
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p18",
+   "to": "p19",
+   "length_mm": 2640,
+   "duration_s": 17.6,
+   "polyline": [
+    [
+     5743,
+     657
+    ],
+    [
+     5586,
+     314
+    ],
+    [
+     5429,
+     -29
+    ],
+    [
+     5271,
+     -371
+    ],
+    [
+     5114,
+     -714
+    ],
+    [
+     4957,
+     -1057
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p19",
+   "to": "p20",
+   "length_mm": 2280,
+   "duration_s": 15.2,
+   "polyline": [
+    [
+     4433,
+     -1300
+    ],
+    [
+     4067,
+     -1200
+    ],
+    [
+     3700,
+     -1100
+    ],
+    [
+     3333,
+     -1000
+    ],
+    [
+     2967,
+     -900
+    ]
+   ]
+  },
+  {
+   "kind": "trail",
+   "from": "p20",
+   "to": "p01",
+   "length_mm": 1970,
+   "duration_s": 13.1,
+   "polyline": [
+    [
+     2240,
+     -640
+    ],
+    [
+     1880,
+     -480
+    ],
+    [
+     1520,
+     -320
+    ],
+    [
+     1160,
+     -160
+    ]
+   ]
+  }
+ ],
+ "loop_closure": {
+  "reported": true,
+  "dx_mm": 0,
+  "dy_mm": 0,
+  "dist_mm": 0,
+  "dh_deg": 0.0
+ },
+ "trail": {
+  "rows": 2100,
+  "length_mm": 49012,
+  "max_gap_ms": 100
+ },
+ "anchor_sessions": []
+}

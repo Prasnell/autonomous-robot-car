@@ -1,0 +1,12 @@
+{
+  "disableClaudeAiConnectors": true,
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": ["robot"],
+  "enabledPlugins": {
+    "github@synced": false
+  },
+  "permissions": {
+    "allow": ["mcp__robot"],
+    "deny": ["Bash", "Edit", "Write", "NotebookEdit", "WebFetch", "WebSearch", "Agent"]
+  }
+}

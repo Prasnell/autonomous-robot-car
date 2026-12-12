@@ -1,0 +1,36 @@
+# Reloaded for each semantic navigation request. Large furniture remains a useful landmark.
+viewpoint_mm: 1000  # Minimum camera-lens range to the landmark once facing it; an op argument may override it
+high_confidence: 0.6  # Confidence floor; an explicit low-confidence flag also forces zone-place navigation
+max_join_mm: 1500  # Maximum off-trail distance to the nearest driven segment, subject to fresh clearance checks
+open_preset: med  # Speed on open trail stretches
+near_preset: slow  # Speed near kitchen places and the island
+near_island_mm: 2000  # Slow-region radius around kitchen places and island positions
+arrival_mm: 100  # Rear-axle viewpoint position tolerance and threshold to skip an already reached trail point
+viewpoint_pass_mm: 250  # ...the viewpoint also counts as reached when the rear axle goes by it this near (the point behind the axle): set B cannot turn onto a point met a little to the side
+pass_mm: 300  # A trail point other than the last counts as passed with the rear axle this near (every check is on the rear axle)
+skip_mm: 700  # ...or, once the rear axle is this near it, when the straight line on to the next point is clear in the ToF memory
+trail_simplify_mm: 80  # Maximum recorded-point deviation from a simplified trail chord (the trail itself is good to about 200 mm)
+side_join_mm: 400  # Trails whose centre lines come this close side by side are joined across; 0 turns joins off
+side_join_saving_mm: 1000  # ...only where the hop saves at least this much trail driving (never a bend's own corner)
+home_trail: true  # go_home from another zone than home's, or from too far round: first the trail back to home_viewpoint_mm from tag 10, facing it
+home_direct_max_deg: 30  # ...too far round: more than this off tag 10's normal (the dock's ToF meets the wall too obliquely past it)
+home_viewpoint_mm: 1000  # Camera-lens range to tag 10 where that trail return ends and the reactive go_home takes over
+pivot_preset: creep  # Every navigation pivot: facing each leg and the final turn to the landmark (creep or slow)
+leg_max_mm: 3500  # Maximum chord length of one follow_path leg, below its reach and total-length limits
+bearing_tolerance_deg: 6  # Accepted final bearing error and leg alignment tolerance
+recovery_timeout_s: 30  # A reactive drive (direct or recovery) that gets no 150 mm nearer its goal for this long stops: no_progress
+lost_route_mm: 2000  # A reactive drive whose rear axle gets this far to the side of its route (the straight line, or the trail round the point; before its start and past its end only the distance across the line counts) stops: lost_route
+direct: true  # Inside a zone drive straight to the target or the next doorway (go_home's reactive avoidance); the trail only between zones
+direct_corridor_mm: 600  # A direct drive keeps within this either side of its straight line; going round something it leaves only on the side kept, into space the ToF has seen clear
+doorway_trail_mm: 800  # The trail is kept this far along it either side of a zone change (doorways, the kitchen entry)
+trail_zones: [hallway]  # Zones driven on the recorded trail end to end
+landmark_faces:  # A landmark reached at a tagged face, not at its centre (2026-12-07): matched by its reviewed label. offset_mm along the face from the tag centre (negative: left, for the car facing the tag); gap_mm the final front-tyre gap to the face; approach_mm the lens range of the planner's viewpoint V on the face's normal. The tag stays an anchor otherwise
+  - {landmark: island, tag: 13, offset_mm: -270, gap_mm: 200, approach_mm: 1000}  # door midline 270 mm left of tag 13 (taped 2026-12-07)
+face_settle_mm: 600  # From V one pivot and a straight DRIVE (near_preset) onto F's line, ending at this lens-to-face range with the tag in view; then square up and the blind ToF finish (DOCK final at creep)
+face_lateral_mm: 25  # ...where, still, the tag puts the rear axle more than this to the side of F's line: one sidestep (pivot, DRIVE, pivot) before squaring up
+face_sidestep_mm: 150  # ...driven this far toward the face while it moves across
+face_look_deg: 20  # Tag not seen at V: look this far each way, then stop at V with face_tag_not_seen
+face_tag_wait_s: 1.0  # Still window for the tag at V and at the settle stop
+face_square_deg: 2  # Off square by more than this at the settle stop: one pivot before the DOCK final
+timeout_s: 300  # Overall navigation deadline, enforced by the shared motion owner
+exclude_terms: ["ceiling", "laptop", "toy", "knob", "light switch", "charger", "repeater", "vase", "plant", "mat", "rug", "curtain", "pillow", "cushion", "bottle", "remote", "faucet", "range hood", "upper cabinet", "wall art", "wall speaker", "wall panel", "wall clock", "wall decoration", "ceramic pot", "dish rack", "door stop", "picture", "painting", "wall sticker", "speaker", "subwoofer", "stool", "pedestal", "upper kitchen"]  # Case-insensitive label substrings excluding portable, tiny and ceiling objects; large furniture remains eligible

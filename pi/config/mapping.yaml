@@ -1,0 +1,75 @@
+# Mapping drive tuning (robot/mapping.py, semantic stage 4, 2026-11-12): the recorder, the panorama and the house graph
+# built at Finish (docs/house-graph.md). robotd reads this file at every mapping_start and every panorama, so a change
+# takes effect at the next Start mapping (or the next Panorama here) without restarting anything. Delete a line to get
+# its default. Every value here lives only here (docs/parameters.md); comments name other settings, never their values.
+# The pass marks for a whole drive are in exit_criteria.yaml s4_mapping.
+
+# Recorder (on from Start mapping to Finish mapping)
+trail_hz: 10                # pose rows a second (robotd asks STATUS when the newest ST is older than one period)
+frame_hz: 2                 # driving frames saved a second, full size, with the pose (stage 12, debugging)
+frame_quality: 85           # JPEG quality of driving and panorama frames
+wifi_hz: 1                  # the Pi's Wi-Fi signal rows a second, with the pose and the page's round trip
+
+# Panorama ("Panorama here" on the joystick page)
+pano_step_deg: 60           # six headings: 0, step, 2 x step ... in the home frame when anchored, from the start else
+pivot_preset: slow          # each pivot is one TURN ended on the gyro: creep or slow
+retry_deg: 3                # reached heading further than this from the target: one more small TURN...
+max_retries: 1              # ...at most this many per heading
+settle_ms: 300              # still this long after the pivot's EVT before the frame (robotd CAPTURE_SETTLE_MS is the
+                            # floor: the frame is never older than that after the motion ended)
+frame_wait_ms: 1500         # how long to wait for such a frame and a fresh ST; none: the panorama is cancelled
+link_lost_ms: 1500          # no stick update for this long during a panorama: it is cancelled and the car stops (a
+                            # panorama is pivots in place, so it tolerates more than teleop.yaml deadman_ms)
+thumb_width: 160            # the page's thumbnail strip
+
+# Anchor estimate at Finish (docs/house-graph.md, Anchor positions). Each sighting's weight is 1 / sigma^2 with
+# sigma^2 = sigma0^2 + (tag_err_frac x distance)^2 + (drift_frac x trail mm since the last tag-10 fix)^2
+#           + (drift_mm_s x seconds since that fix)^2
+sigma0_mm: 20
+tag_err_frac: 0.04          # distance and bearing error, and the car heading's swing, per mm of camera-to-tag distance
+drift_frac: 0.02            # dead reckoning error per mm driven since the last home fix
+drift_mm_s: 2               # ...and per second since it (gyro drift, wheel slip on pivots)
+max_dist_mm: 3500           # sightings further than this are not used
+heading_max_dist_mm: 2000   # the face heading uses only sightings this near (the tag's own angle; robot/posefilter.py
+                            # trusts it only within about 2 m for these tags)
+outlier_k: 3.0              # a sighting further than this x the median distance from the first estimate is dropped
+outlier_min_mm: 150         # ...but never one within this
+need_anchored: true         # use only sightings taken while the heading was anchored to the home tag
+
+# Loop closure at Finish: tag-10 visits are runs of sightings with no gap over visit_gap_s
+visit_gap_s: 10
+loop_min_mm: 3000           # the car drove at least this far between the first and the last visit
+loop_n: 10                  # median over the first this many sightings of the last visit...
+loop_max_dist_mm: 2500      # ...within this distance of the tag
+
+# Trail edges and the map image
+edge_step_mm: 100           # the polyline between two places keeps a point every this far
+image_px_per_m: 80          # map.png scale
+wifi_weak_dbm: -75          # map.png colour ramp from this (lightest)...
+wifi_strong_dbm: -45        # ...to this (darkest)
+
+# Drift correction (semantic stage 5, robot/posegraph.py and robot/mapcorrect.py; docs/house-graph.md, Drift
+# correction): map_session.py correct and the Finish of an anchor pass read these. A pose graph of keyframes along the
+# trail and the anchor tags, tag 10 fixed at the origin.
+pg_kf_step_mm: 500          # a keyframe every this far driven...
+pg_kf_turn_deg: 45          # ...every this far turned, and where a pivot starts and ends, and at every place
+pg_along_frac: 0.02         # odometry between keyframes: sigma along the car's axis, a share of the distance driven
+pg_lat_frac: 0.03           # ...sideways, a share of the distance
+pg_deg_per_m: 0.5           # ...heading, degrees per metre driven...
+pg_turn_frac: 0.01          # ...plus this share of the rotation (pivots and panoramas cost more heading)...
+pg_deg_per_min: 0.3         # ...plus this much a minute (gyro drift while standing)
+pg_dist_frac: 0.03          # a tag sighting's distance: sigma this share of the distance...
+pg_dist_mm: 20              # ...and this much
+pg_brg_deg: 1.0             # its bearing: sigma (degrees). Distance and bearing are used at any range
+pg_theta_deg_per_m: 1.5     # the tag's own angle: sigma this many degrees a metre (at least 1), used only within
+                            # robot/posefilter.py anchor_max_mm for the tag's size, as the pose filter trusts it
+pg_group_cap: 5             # sightings of one tag from one keyframe count at most this many times between them
+pg_cauchy: 2.5              # robust loss: a sighting this many sigmas off already counts half
+pg_face_prior_deg: 90       # an anchor's facing before any near sighting: toward where it was seen from, this loose
+pg_cam_yaw: false           # also solve a camera yaw (reported only: never applied to the rays; map_session.py camyaw)
+pg_cam_yaw_prior_deg: 3     # ...held to 0 this loosely
+
+# Validation (mapcorrect.py): repeat passes are trail points at least overlap_gap_s apart in time, driving parallel or
+# opposite, within overlap_mm of each other
+overlap_mm: 600
+overlap_gap_s: 60

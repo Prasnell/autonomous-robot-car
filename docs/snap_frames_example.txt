@@ -1,0 +1,14 @@
+L-livingroom-room
+L-piano-15
+L-coffeetable-15
+H-livingroom-room
+H-piano-15
+H-coffeetable-15
+L-hallway-room
+H-hallway-room
+L-bedroom-room
+H-bedroom-room
+L-kitchen-room
+L-island-15
+H-kitchen-room
+H-island-15

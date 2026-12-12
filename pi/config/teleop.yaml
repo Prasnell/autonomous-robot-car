@@ -1,0 +1,38 @@
+# Teleop tuning (robot/teleop.py, semantic stage 3, 2026-11-11): the phone joystick (pi/tools/joystick.py) drives the
+# car through robotd's teleop ops (docs/control.md). robotd reads this file at every teleop_start, so a change takes
+# effect at the next Start on the page without restarting anything. Delete a line to get its default. Every value
+# here lives only here (docs/parameters.md); comments name other settings, never their values.
+#
+# Stick: x right, y up, each -1 to 1 (the page's circle). Set B turns only a small share of a commanded turn while
+# driving forward and about all of it pivoting (CLAUDE.md), so a sideways push pivots and the drive cone only trims.
+
+# Sectors
+dead_zone: 0.15             # stick radius (0 to 1) that counts as centred: released or centred stops the car
+drive_cone_deg: 30          # stick within this of straight up: drive straight ahead, heading held on the gyro
+back_cone_deg: 45           # stick within this of straight down and pulled past back_push: one back-up per pull
+back_push: 0.6              # ...everything else outside the dead zone (sideways, the diagonals) pivots, by the sign of x
+
+# Speeds (mm/s; presets in docs/protocol.md). The page offers creep, slow and med, each capped by robotd --max-speed
+speed_default: slow         # the page's selector at Start
+pivot_max_mm_s: 200         # wheel speed of a pivot at a full sideways push (never above the speed chosen); a light
+                            # push pivots at creep
+wheel_slew_mm_s2: 1200      # each wheel's command changes at most this fast (drive to pivot, speeding up); stops are
+                            # never ramped
+
+# Heading hold while driving straight (as go_home)
+steer_mm_s_per_deg: 6       # wheel difference per degree off the held heading
+steer_max_frac: 0.3         # ...at most this share of the speed
+trim_rate_dps: 20           # sideways input inside the drive cone moves the held heading this fast at the cone's edge...
+trim_lead_deg: 10           # ...but never more than this ahead of where the car points (the car follows only slowly)
+
+# Back-ups (the ToF faces forward only; the ESP32 caps every backward command, docs/protocol.md)
+back_mm: 100                # one DRIVE backward per pull; release and pull again for another. At most the cap
+back_preset: creep          # creep or slow
+
+# Stops and timing
+release_stop: brake         # what release, centre and the dead-man send: brake (active brake, shortest stop) or stop
+deadman_ms: 300             # no stick update for this long: the car stops (Wi-Fi gone, phone locked, page closed)
+idle_end_s: 60              # no stick update for this long: the teleop session ends (the page is gone)
+tick_ms: 50                 # robotd's teleop loop: dead-man check, slew, VEL when it changes (robotd TELEOP_VEL_REPEAT_MS)
+vel_ms: 300                 # each VEL's duration: if robotd itself stalls, the ESP32 stops the car after this
+log_idle_every: 10          # controller.log: a tick line every tick while moving, every this many while stopped

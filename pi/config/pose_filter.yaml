@@ -1,0 +1,42 @@
+# Pose filter settings robotd reads at start (robot/posefilter.py load_config; restart robotd after a change, e.g.
+# demo_down.sh then demo_up.sh). Delete a line to get its default. Every value here lives only here
+# (docs/parameters.md); the filter's own constants are in robot/posefilter.py.
+#
+# Live anchors (semantic stage 5): anchor tags 11, 12, 13 (tags.yaml role anchor, placed in map.json) correct the pose
+# like the home tag. Off since 2026-11-13: the Check drive 20261113-090500 came back 2503 mm and 109 deg off. The cause
+# was robotd's POSE SET wiping the gyro's turn (robot/posefilter.py, the diagnosis at the top), fixed; the replay with
+# the fix (pi/tools/replay_check_drive.py) came back within 188 mm but 11.7 deg, over s5_validation's 4. Turn it on
+# for a floor Check drive with the fix (docs/map_validation_test_sheet.md). Off, anchor sightings are logged
+# (tag_seen why=anchors_off) and still recorded by mapping sessions; the home tag keeps correcting either way.
+live_anchors: false           # true: the anchors correct the pose live; false: logged and recorded only
+
+# Anchor guard: an anchor correction past any of these is refused and logged (tag_seen why=anchor_guard and an
+# anchor_refused line), never applied. Only once the heading is anchored; the home tag is never guarded.
+anchor_max_turn_deg: 10       # the heading change it asks for at once
+anchor_max_jump_mm: 300       # the position change it asks for at once
+anchor_max_disagree_mm: 500   # the sighting's disagreement with the pose (moving corrections are capped per sighting,
+                              # so this is what stops a slow drag: tag 11 asked for 2000 mm on 2026-11-13)
+
+# Lift watch (2026-12-06, robot/liftwatch.py; run 20261206-090300-demo, Pi 400 to 410 s): the car picked up and set
+# down while nothing drives it. picked_up on the gyro above the filter's STILL_GZ_DEG_S, the rear encoders turning with
+# cmd 0, or a ToF centre jump while the gyro moves; set_down once it is still again, and then robotd unanchors the pose
+# as after an ESP32 reset (pose_unanchored why=picked_up), says "I've been moved. I'll look for home before I drive."
+# and looks round (below) before the next request that needs the pose. Replay: pi/tools/replay_lift.py.
+lift_watch: true              # false: no lift watch at all
+lift_quiet_ms: 1500           # armed only this long after the last command or behaviour ended (coast and slide)
+lift_gyro_ms: 500             # gyro above STILL_GZ_DEG_S in ST lines spanning this long (two ST in a row at least)
+lift_enc_ticks: 20            # a rear count this far from where the car stood (set C 1.71 ticks/mm: about 12 mm)
+lift_tof_jump_mm: 300         # the ToF centre this far from its median of the second before, with the gyro moving
+lift_status_ms: 250           # an ST this often (not every second) while a lift is suspected or the car is up
+set_down_ms: 1500             # still this long (gyro, wheel speeds 0, counts within set_down_enc_ticks): set_down
+set_down_enc_ticks: 3         # a still ST: each rear count within this of the ST before
+
+# Look round after a set_down: go_home, go_to_landmark, find_ball and follow_path frame home first stop and look for
+# a tag where the car stands, then pivot look_round_step_deg and look again, look_round_steps stops in all (8 x 45:
+# the full circle). Each stop waits up to look_round_wait_s for the still window to anchor the pose (the home tag;
+# the anchor tags only with live_anchors). None: the request ends no_tag_found. TURN and DRIVE never wait for it.
+look_round_steps: 8           # stops, the first one where the car stands
+look_round_step_deg: 45       # the pivot between stops
+look_round_wait_s: 3.0        # the longest wait at a stop (an ST, then five sightings at about 5 Hz)
+look_round_preset: creep      # creep or slow
+look_round_backs_max: 2       # back-ups to clear a pivot (each at most 150 mm, the ESP32's cap), in the whole look

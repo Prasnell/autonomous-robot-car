@@ -1,0 +1,28 @@
+# YOLO for robotd --yolo and pi/tools/record.py --vision (robot/vision.py Detector reads this at start; robotd logs
+# the model in its yolo_ready event, record.py in meta.json). Models live in ~/models/yolo as NCNN exports of a
+# fixed input size: ultralytics export format=ncnn with imgsz the same as below.
+# yolo26s finds a ball as sports ball from 1.2 to 1.7 m on the bamboo floor (2026-11-02 runs); yolo26n (yolo26n_384x640_ncnn_model) is the faster fallback with fewer far detections.
+model: yolo26s_384x640_ncnn_model   # folder in ~/models/yolo, or an absolute path
+imgsz: [384, 640]                   # the export's input, height and width
+conf_min: 0.35                      # boxes below this are dropped before anything sees them
+
+find_ball:
+  look_deg: 40                 # Side looks relative to the arrival heading
+  detect_range_mm: 1500        # Trusted lens range, set from the ball range ladder
+  ball_diameter_mm: 78         # the yellow ball, from its pixel width on the 2026-11-19 hardwood ladder (1.0 to 2.5 m)
+  level_ratio: 1.3             # ball range trusted only while ground plane / size range is within 1/1.3 to 1.3 (level:
+                               # 0.85 to 0.96 on 2026-11-19; straddling tile and hardwood: 1.50 to 1.53)
+  level_creep_mm: 150          # not level at the look: creep this far ahead once and look again, else stop not_level
+  look_s: 1.0                  # Time to wait for a fresh detection at each heading
+  dock_tol_mm: 25              # docked only within this of approach_object's standoff (robotd APPROACH_STANDOFF_MM)
+  wiggle_deg: 20               # The celebration: this far each way about the docking heading, at navigation's pivot_preset
+  wiggle_min_deg: 8            # ...a sweep the ToF or a landmark near the car does not clear shrinks to half, then this, else no wiggle
+  wiggle_landmark_mm: 600      # ...map landmarks (kept, positioned) this near the rear axle count as things beside the car
+  wiggle_margin_mm: 60         # ...and the sweep keeps the car's outline this far from them and from the ToF's hits (rough points)
+  watch_radius_mm: 2000        # On the way: a steady ball sighting with the car in the landmark's zone or this near it stops the drive and searches there
+  watch_frames: 3              # ...steady: this many frames with the ball in watch_window_s
+  watch_window_s: 1.0          # ...the window those frames must fall in
+  watch_conf: 0.5              # ...each at least this confident and, with a range, within detect_range_mm
+  line_block_tol_mm: 150       # Before the approach: a ToF hit in the car's corridor this much nearer than the ball blocks the line
+  reposition_gap_mm: 450       # Line blocked: go round it (go_home's avoidance) until the front tyres are this near the ball, then face it and approach as before
+  reposition_max: 2            # ...at most this many times; then the approach as before (Tier 0 is the backstop)

@@ -1,0 +1,32 @@
+# AprilTags (tag36h11) for stage 08 onward. size_mm is the edge of the BLACK square (the detector's corners).
+# Printed by pi/tools/make_tags.py: home and doorway on 2 x 2 Letter pages (black square 325.1 mm, cells of 1.6 in),
+# the two small test tags on one Letter page each (black square 162.6 mm). Check the black square with a ruler
+# after printing; if it differs, change size_mm here (distance scales with it).
+# home is the map origin (decided 2026-10-22). Any sighting of a known tag resets the pose.
+family: tag36h11
+# Which printed tags play the map's home (map tag 0) and doorway (map tag 1): full = ids 0 and 1 (325 mm),
+# test = the tags whose roles are test_home and test_doorway (163 mm): tag 10 plays home, and no tag plays the
+# doorway since tag 11 became an anchor (2026-11-08). robotd reads this at start: go_home drives to the home
+# stand-in, and the tags in use plus the anchors reset the pose.
+in_use: full
+# The detector samples each bit cell of a candidate square at this many pixels before reading it (OpenCV's
+# perspectiveRemovePixelPerCell; its default is 4). OpenCV 4.10, which robotd and record.py run, found tag 10's
+# square at 2.65 m but misread its bits on 2 frames in 3 at the default (run 20261102-090100-s08rec, 32 to 54 s:
+# 78 of 213 frames); at this value 210 of 213, no wrong ids, no slower. OpenCV 5.0 read them all either way.
+decode_px_per_cell: 8
+# height_mm: the tag centre's height above the floor, when the tag is raised (demo2, 2026-10-25). mount: box or wall
+# means the tag is on a flat face the ToF can see (a box at least 400 mm tall, or a wall): go_to_tag then finishes on
+# that face with the ToF once the camera loses the tag close in (docs/control.md, go_to_tag). Distances are
+# horizontal either way.
+# role anchor (2026-11-08, semantic stage 2): a tag taped flat on a wall at a fixed spot, used only to correct the
+# pose, in both in_use modes. Never a go_to_tag, go_home or docking target (robotd refuses it), never a landmark. Its
+# map id is its printed id; it corrects the pose once its spot is taped and entered with tag_set (docs/control.md).
+# Tag 10 moved off its box on 2026-11-08: taped flat on the living room wall opposite the piano, next to the end
+# table, centre 280 mm up. Checks: docs/anchor_tags_test_sheet.md.
+tags:
+  - {id: 0, role: home, size_mm: 325.1}
+  - {id: 1, role: doorway, size_mm: 325.1}
+  - {id: 10, role: test_home, size_mm: 162.6, height_mm: 280, mount: wall}     # living room, opposite the piano
+  - {id: 11, role: anchor, size_mm: 162.6, height_mm: 280, mount: wall}        # living room front wall, faces the hallway
+  - {id: 12, role: anchor, size_mm: 162.6, height_mm: 280, mount: wall}        # family area wall by the couch, faces the hallway
+  - {id: 13, role: anchor, size_mm: 162.6, height_mm: 280, mount: wall}        # kitchen island face toward the dining table

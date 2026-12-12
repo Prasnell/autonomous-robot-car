@@ -1,0 +1,393 @@
+# Exit criteria for each stage. Read by pi/tools/check_<stage>.py. Every threshold lives here.
+
+s05:
+  # Soak (link_test.py, no options or --minutes N): HB every 100 ms, a slow VEL refreshed continuously.
+  soak_minutes: 10            # the soak must run at least this long
+  ack_max_ms: 50              # protocol.md: ACK within 50 ms. Measured on the Pi, TX line to RX line
+  reply_timeout_ms: 500       # no ACK or REJ by then counts as unanswered
+  tof_period_ms: 100          # TOF line every 100 ms in REMOTE (firmware checks every 20 ms)
+  tof_gap_max_ms: 180         # a longer gap between TOF lines (ESP32 ms) counts as a lost line
+  tx_gap_max_ms: 200          # longest Pi silence allowed on the wire (HB due every 100 ms)
+  status_period_ms: 1000      # STATUS sent this often during the soak (link_test.py setting, checked here)
+
+  # Scripted checks (link_test.py --checks), wheels up.
+  preempt_evt_max_ms: 100     # EVT CANCELLED must arrive within this long of the ACK of the command that replaced it
+  vel_duration_tol_ms: 60     # (b): EVT DONE of VEL 300 300 1000 lands 1000 ms after its start, plus or minus this
+  min_dist_mm: 20             # (c): EVT DONE dist must be at most minus this (backward really moved)
+  min_deg: 5                  # (d): EVT DONE deg must be at most minus this (clockwise really turned)
+
+  # Watchdog (link_test.py --watchdog): VEL 200 200 3000 and a STATUS in one write, then the Pi sends
+  # nothing for watchdog_silence_ms. With --watchdog-wire the pin 8 wire is pulled instead, while the
+  # Pi polls STATUS every 100 ms. Either way the trip is measured on the ESP32 clock: EVT 0 WATCHDOG ms
+  # minus the ms of the last ST line before it. The firmware trips once
+  # the gap passes 500 ms and checks every 20 ms (part 1 saw 504 to 520 ms). The ST line carries the
+  # loop time, up to one 20 ms loop after the line arrived, so the measured gap can read up to 20 ms short.
+  watchdog_min_ms: 480
+  watchdog_max_ms: 540
+  watchdog_silence_ms: 1500   # --watchdog: how long the Pi stays silent (link_test.py setting, checked here)
+
+s07:
+  # robotd run (pi/robotd.py --minutes 10 --exercise), wheels up, ToF clear. Link health reuses the s05
+  # soak logic between the robotd_start and robotd_stop notes, with these thresholds.
+  run_minutes: 10             # robotd must hold the link this long
+  ack_max_ms: 50              # protocol.md: ACK within 50 ms
+  reply_timeout_ms: 500       # no ACK or REJ by then counts as unanswered
+  tof_period_ms: 100
+  tof_gap_max_ms: 180         # a longer gap between TOF lines (ESP32 ms) counts as a lost line
+  tx_gap_max_ms: 200          # longest Pi silence allowed on the wire
+
+  # Exercise: one cycle is fwd (VEL refreshed 3 s, then STOP), back, pivot_cw, pivot_ccw, brake, grid,
+  # about 12 s. 10 minutes gives about 50.
+  min_cycles: 40
+  min_dist_mm: 20             # back: EVT DONE dist at most minus this
+  min_deg: 5                  # pivots: EVT DONE deg at least this, with the right sign
+  preempt_evt_max_ms: 100     # brake: EVT CANCELLED within this long of the BRAKE ACK
+  tier0_max: 0                # the ToF is clear, so any Tier 0 stop is a fail
+
+s06a:
+  # Speed sweep (pi/tools/s06a_speed.py). The common values apply to both surfaces; `up` and `floor`
+  # override them. Samples: measured vl / vr from ST, polled every 50 ms, from settle_ms after each
+  # target change. The firmware's speed estimate spans 80 ms of encoder edges.
+  speed_tol_pct: 10           # each preset: mean measured speed per side within this of the target
+  min_samples: 10             # settled samples needed per preset (2 s hold minus settle_ms at 50 ms)
+  # Oscillation, numerically: ripple = standard deviation / target, peak = largest |sample - target| / target,
+  # both over the settled window of every preset and side. A limit cycle shows in both; a single slow
+  # sample (one late ST) only in peak, which is why peak has more room.
+  ripple_max_pct: 5
+  peak_dev_max_pct: 15
+  settle_ms: 700              # samples before this, after a target change, are the start-up and not judged
+  step_overshoot_max_pct: 25  # step 200 -> 420 -> 200: overshoot past the new target, as a share of the step
+  step_settle_ms: 800         # from then on every sample within speed_tol_pct of the new target
+  stall_max_ms: 1000          # held wheel: EVT STALL within this of sending the VEL. Held still: STALL_MS 500.
+                              # Dragging (fw 2.1.2): 300 ms grace + 500 ms under 25% + 80 ms speed window, about 900
+  stall_required: true
+
+  up: {}                      # wheels up: the common values
+
+  floor:
+    # On the floor the load is higher and uneven (skid steer, floor joints), start-up is slower, and the
+    # stall test needs a wedged wheel, so it is optional.
+    ripple_max_pct: 8
+    peak_dev_max_pct: 20
+    settle_ms: 900
+    step_settle_ms: 1000
+    stall_required: false
+
+s06:
+  # Bench run (pi/tools/s06_bench.py), wheels up, fw 2.1.3-s06cde: logic and signs only, stages 6a, 6c, 6d, 6e
+  # in that order. Bands here are loose on purpose: wheels up, the firmware stops on its own encoder count, so
+  # these catch wrong units, signs and logic, not floor accuracy. Accuracy is the floor_only block below.
+  fw_min: 2.1.3               # 6a: HELLO fw this or later (2026-12-04: was a list of exact builds up to 2.4.1-gyro)
+  reply_timeout_ms: 500       # every command answered (ACK or REJ) within this
+  sign_min_mm_s: 50           # a6a signs: settled measured speed at least this, in the commanded direction
+  faster_min_mm_s: 50         # a6a: med (420) measured at least this much above slow (275), each side
+  settle_ms: 500              # ST samples before this, after a VEL starts, are the start-up
+  stall_max_ms: 1000          # held wheel: EVT STALL within this of the VEL (still: about 550, dragging: about 900)
+  count_tol_pct: 15           # DRIVE / UNTIL max / ARC distance: EVT dist within this of the command
+  deg_tol: 10                 # TURN / ARC: EVT deg within this of the command
+  straight_max_deg: 5         # DRIVE: |deg| at most this; TURN: |dist| at most straight_max_mm
+  straight_max_mm: 15
+  arc_dist_tol_pct: 25        # ARC 400 90: dist near 400 x pi / 2 = 628 (effective track varies)
+  until_tof_max_mm: 60        # UNTIL with a hand already in range: stops within this distance
+  preempt_evt_max_ms: 100     # EVT CANCELLED within this of the ACK of the command that replaced it
+  t0_rest_max: 160            # ST t0 with the wheels still: 150 (plus a few mm for coast at 0 mm/s)
+  t0_creep: [165, 190]        # ST t0 while a creep VEL runs (firmware: 175)
+  t0_fast: [240, 270]         # ST t0 while a fast VEL runs (firmware: 258)
+  hand_far: [215, 245]        # d6d target (book or box), resting on its own: inside fast's scaled threshold (258),
+                              # outside creep's. Creep's t0 is 175 at the
+                              # commanded 130 mm/s, but t0 follows the measured speed too, and wheels up a creep VEL
+                              # overshoots to 200 to 230 mm/s for its first 0.5 s: t0 peaks at 190 to 194 (2.1.3 and
+                              # 2.2.0 bench runs). Plus about 7 mm of ToF noise on a still target and the 2-frame
+                              # confirm: 215. Was 185 to 245 (set against 175 alone).
+  hand_near: [90, 140]        # d6d target for the hard stop and DOCK: under 150, over the 80 mm DOCK threshold (2.1.3)
+  target_moved_max_mm: 20     # a ToF target move (need=): ToF center re-read after the move. Wheels up the car does not
+                              # move, so a change over this means the target moved (a hand, a book sliding): the move is
+                              # SKIPPED "target moved, repeat" instead of FAIL. A still target reads within about 7 mm.
+  pose_match_mm: 10           # e6e: ST x after DRIVE vs EVT dist; |y|
+  pose_match_deg: 3           # e6e: ST h after TURN vs EVT deg
+  ack_max_ms: 50              # protocol.md: ACK within 50 ms. Counted, reported, part of the link check
+
+  # The floor session (pi/tools/s06_floor.py) on hardwood. check_s06.py judges these from the newest run that has
+  # each floor check, and lists them NOT RUN until then. Provisional values, to be confirmed after the first session.
+  floor_only:
+    battery_min_v: 11.1       # 3S LiPo typed in at the start and the end: 3.7 V a cell. Stage 02 ran at 11.9 to 11.8
+    ext5v_min_v: 4.75         # Pi 5 input on the power bank (stage 03 read 4.87 to 4.90; undervoltage at 4.63)
+    speed_tol_pct: 10         # 6a: each preset, VEL held 2 s, mean of each side within this of target
+    speed_settle_ms: 900      # samples before this, after the VEL starts, are the start-up (the s06a floor block)
+    drive_dist_tol_mm: 15     # 6c: DRIVE 1000 slow, tape-measured travel within this
+    drive_heading_tol_deg: 3  # 6c: DRIVE 1000 slow, heading change against line A
+    turn_deg_tol: 5           # 6c: TURN 90, -90 and 180 at slow, against line A
+    arc_deg_tol: 8            # 6c: ARC 500 -90 slow (right, away from line A)
+    turn_evt_agree_deg: 10    # f_turn / f_arc: the tape angle and the EVT deg must agree within this, or FAIL (a face
+                              # measured crossways to line A reads near +/-90 whatever the car did: 2026-10-31 run
+                              # 122118, TURN -90 passed at -85.5 by tape with EVT deg=-7)
+    until_stop_tol_mm: 25     # 6c: UNTIL 300 slow toward a box: ToF center at rest within this of 300
+    tier0_stop_min_tof_mm: 135  # 6d: VEL at each preset toward a box face: Tier 0. Judged on the front-most gap by
+                              # tape: at least this less the ToF setback (85 mm with set B's 50, 76 with set C's 59).
+                              # Was tier0_stop_min_mm 130 at the front-most point, written for a 5 mm setback: the same
+                              # 135 at the ToF face.
+    tier0_presets: [creep, slow]  # f_tier0 runs these presets only; the others are SKIPPED with the reason below, not
+                              # FAIL (2026-12-04, set C: med and fast come later)
+    tier0_skip_why: "med and fast come later, with the arm on"
+    dock_standoff_mm: [50, 100]   # 6d: DOCK ON, UNTIL <75 + setback> creep toward a box: front-most gap by tape
+    pose_drift_pct: 5         # 6b: 1 m square, encoder pose against the tape at the end, share of the 4 m driven
+    align_max_mm: 3           # start alignment: the two left-side readings to line A agree within this
+    floor_grids: required     # 6d: open floor and box / shoe / fruit grids at the current tilt (each recorded)
+
+s04:
+  # IMU bench session (pi/tools/s04_imu.py), fw 2.2.0-imu or later (stage 04). Table steps on the car's own wheels, motors off;
+  # then wheels up on the stand. Every threshold of check_s04.py is here.
+  fw_min: 2.2.0               # HELLO fw this or later: 2.2.0 the IMU (2026-12-04: was a list of exact builds up to
+                              # 2.4.0-gyro)
+  reply_timeout_ms: 500       # every command answered (ACK or REJ) within this
+  # 4_scan
+  imu_ok_wait_s: 10           # ST imu=ok within this of the scan step (the boot bias needs 2.5 s with the car still)
+  tof_addr: "0x33"
+  imu_addrs: ["0x6A", "0x6B"] # either is fine (SA0 low or high); the session reports which
+  bias_max_dps: 3.0           # |ST gb| at most this (LSM6DSOX zero-rate level: +/-1 deg/s typical)
+  # 4_drift: the car untouched on the table
+  drift_minutes: 5            # the run must be at least this long (2% slack for the polling)
+  drift_max_deg_per_min: 1.0  # |gyro heading end - start| / minutes
+  still_he_max_deg: 0.5       # the encoder heading moved less than this (the car really was still)
+  imu_rate_min_hz: 180        # ST irn / 5 s window: the IMU task reads every 5 ms (200 Hz)
+  imu_fail_max: 0             # failed IMU reads (ST ifl) during the drift and the timing steps
+  # 4_turns: turned by hand against a straight edge (tyres touching it before and after)
+  turn90_tol_deg: 2           # 90 left, 90 right: gyro heading change within this of 90
+  turn360_tol_deg: 3          # 360 left: within this of 360
+  turn_still_s: 1.0           # the heading is read this long after the car is put down
+  turn_jump_max_deg: 150      # two ST lines (10 Hz) further apart than this cannot be unwrapped: turn slower
+  # 4_timing, wheels up on the stand, nothing moving. IMU POLL OFF (no IMU traffic at all: 2.1.3's I2C bus), then
+  # IMU POLL ON (2.2.0). Each: timing_flush_s for the 5 s windows from before the switch to pass, then
+  # timing_window_s of ST at 1 Hz. Same firmware both times, so only the IMU's bus traffic differs. Means are the
+  # mean of the windows' means, maxima the largest window maximum. Margins: how much worse POLL ON may be.
+  timing_flush_s: 11
+  timing_window_s: 30
+  margin_tof_age_mean_ms: 3   # an IMU read holds the bus ~0.5 ms; a ToF frame is ~11 transactions, mostly waits
+  margin_tof_age_max_ms: 15   # maxima are single events (a flash write, WiFi): more room
+  margin_tof_read_mean_ms: 3  # getAllData, its status polls included
+  margin_tof_gap_max_ms: 15   # longest gap between two ToF frames
+  margin_loop_mean_us: 100    # the control loop never touches the bus (pose and ST read the IMU under a spinlock)
+  margin_loop_max_us: 1000
+  margin_loop_gap_max_ms: 5   # longest gap between control cycles, POLL ON against OFF. The IMU task runs on core 0 and
+                              # the loop on core 1, so the IMU should add nothing; 5 ms catches it taking the loop's core
+  tof_age_max_ms: 200         # absolute, both runs: ToF age max under this (Tier 0 stops at 250, STALE_FRAME_MS)
+  loop_gap_max_ms: 40         # absolute, both runs: longest gap between control cycles. 20 ms each; the bench saw 20 to
+                              # 26 ms with POLL OFF and ON alike (the loop body is at most 1 ms: something else holds
+                              # core 1 for a few ms). A late cycle of 6 ms is 3 mm at 555 mm/s, inside Tier 0's 150 ms
+                              # latency budget. 40 is one whole missed cycle. Was 25 (20 plus a guess, not measured).
+  tof_gap_max_ms: 180         # absolute, both runs: TOF lines to the Pi (ESP32 ms), as s05
+  # 4_tier0, wheels up, IMU polled: the s06 6d targets and thresholds, so Tier 0 behaves as on 2.1.3
+  hand_far: [215, 245]        # target inside fast's scaled threshold (258), outside creep's. Creep's t0 is 175 at the
+                              # commanded 130 mm/s, but t0 follows the measured speed too, and wheels up a creep VEL
+                              # overshoots to 200 to 230 mm/s for its first 0.5 s: t0 peaks at 190 to 194 (2.1.3 and
+                              # 2.2.0 bench runs). Plus about 7 mm of ToF noise on a still target and the 2-frame
+                              # confirm: 215. Was 185 to 245 (set against 175 alone).
+  hand_near: [90, 140]        # target under the 150 mm hard stop
+  t0_fast: [240, 270]         # EVT TIER0 t0 for the fast VEL at hand_far (firmware: 258)
+  t0_hard: 150                # EVT TIER0 t0 for the creep VEL at hand_near
+  target_moved_max_mm: 20     # a ToF target move (need=): ToF center re-read after the move. Wheels up the car does not
+                              # move, so a change over this means the target moved (a hand, a book sliding): the move is
+                              # SKIPPED "target moved, repeat" instead of FAIL. A still target reads within about 7 mm.
+
+trial:
+  # Wheel trial (pi/tools/wheel_trial.py, docs/wheel_trial_test_sheet.md), fw 2.3.1-wheels, once per wheel set on
+  # hardwood. VEL, the gyro and the ToF only (no DRIVE or TURN: they need a calibrated set). check_trial.py judges a
+  # run and prints two runs side by side. Roles (2026-10-30): set B is the chosen set, set A the baseline and backup.
+  # Set A: only data validity is judged (the ToF steady at rest). Set B: one hard gate, the creep spin (below). Every
+  # other number is reported, with what it costs, not judged.
+  fw_min: 2.3.1               # 2.3.1: the yaw calibration per set (WHEELS YAW), ST tpd / ycal; 2.4.0 gyro motion. This build
+                              # or any later one (was a list of exact builds that stopped at 2.4.0, 2026-12-04)
+  fw_min_set: {C: 2.4.5}      # set C (WHEELS C) appeared in 2.4.5-wheelc
+  # The front tyres' point and the ToF setback come from the wheel set the log reports (robot/wheels.py, from
+  # pi/config/wheels.yaml: 205 / 50 on A and B, 212 / 59 on C), not from here (2026-12-05).
+  start_tof: [1500, 1700]     # ToF center at the start mark (front tyres about 1.55 m from the box face)
+  rest_s: 1.0                 # wait after a stop before the rest readings (brake hold 300 ms, coast, settle)
+  rest_lines: 10              # TOF lines (100 ms apart) read at rest; the median is the reading
+  rest_frames_min: 8          # fewer lines than this at rest: no usable reading
+  rest_spread_max_mm: 15      # a still box face reads within about 7 mm (2026-10-29 bench); more means something
+                              # moved or the face is not square, so the distance scale would be wrong: repeat.
+                              # The data-validity mark (judged on set A, flagged on set B)
+  rest_spread_from_mm: 500    # ...up to this range; beyond it the limit grows by rest_spread_per_m_mm per metre:
+  rest_spread_per_m_mm: 20    # 17 mm at 0.6 m, 29 at 1.2 m, 37 at 1.6 m. The ToF's noise grows with range: a still
+                              # wall at 1.6 m spread 16 to 29 mm on 2026-10-30, so 15 marked good far readings bad
+  # t1_scale: creep toward the box face from the start mark
+  scale_stop_tof_mm: 650      # stop when the ToF center reads this or less (about 0.6 m; creep coasts 5 mm)
+  scale_max_mm: 1300          # backstop on the encoders (the run is about 1 m)
+  tpm_range_frac: [0.80, 1.25]  # measured ticks/mm within this of the set's diameter estimate, as WHEELS CAL accepts;
+                              # outside it the measurement went wrong (the box moved, the ToF saw something else) and
+                              # the save is not offered
+  # t2_spin: VEL with opposite wheel speeds until the gyro says 360
+  spin_timeout_s: 30          # creep spins at about 42 deg/s without slip (9 s); 30 s leaves room for stuck time
+  spin_settle_ms: 500         # stuck time is counted from this long after the spin starts (the wheels spinning up)
+  spin_stuck_dps: 5           # gyro turn rate under this while the spin is commanded counts as stuck
+  # Set B's gate: the creep spin reaches 360 by the gyro with no STALL EVT. A set that cannot pivot at creep on
+  # hardwood (soft tyres scrubbing, a wheel stalling) cannot do TURN or the in-place turns the local controller needs.
+  # On set A the same numbers are the baseline, not judged.
+  yaw_a_tpd: 7.006            # set A's yaw calibration (ticks/deg, hardwood): slip is against its wheel travel per
+                              # degree, 7.006 / 2.29 = 3.06 mm, on both sets
+  tpd_range_frac: [0.60, 1.50]  # the ticks/deg offered for WHEELS YAW must be within this x the estimate (7.006 x the
+                              # set's ticks/mm / 2.29), the range fw 2.4.0 accepts. From measured values, 2026-10-30
+                              # against the gyro: A 0.86 (creep) to 0.96 (slow), B 0.77 to 0.90; 2.3.1's 0.80 refused
+                              # B's creep 4.923. The slow spin's value is offered (TURN runs at slow most often)
+  # t3_straight
+  straight_mm: 1200           # VEL slow for this much on the encoders (the 2.5 m area and the slow Tier 0 range
+                              # leave about 1.2 m from the start mark)
+  straight_stop_tof_mm: 450   # backstop: stop when the ToF center reads this (well above slow's Tier 0, 203)
+  # Speed ripple, from ST vl / vr (10 Hz) on the straight: sd / mean per wheel, and a once-per-wheel-turn component
+  ripple_skip_s: 1.0          # from the phase start: the spin-up (the controller settles in about 0.5 s)
+  ripple_turn_band: [0.85, 1.15]  # search this x (mean speed / (pi x diameter from wheels.yaml)) for the turn rate
+  ripple_noise_hz: [0.3, 4.0] # the "rest": median Fourier amplitude over these frequencies, the turn band left out
+  ripple_turn_ratio: 3.0      # the component "shows" at this many times the rest...
+  ripple_turn_min_frac: 0.02  # ...and at least 2% of the mean speed
+  ripple_turns_min: 2.0       # fewer wheel turns in the window than this: too short to tell
+  # t4_brake: VEL toward the box at slow, then med, until Tier 0
+  brake_max_mm: 1700          # backstop on the encoders (the box is about 1.55 m from the tyres)
+  brake_timeout_s: 12
+  brake_gap_min_mm: 50        # Reported, not judged: Tier 0 should leave at least this much at the tyres (ToF at
+                              # rest less the 50 mm setback); the V2.1 dock stand-off is 50 to 100 mm. Safety: med is
+                              # not run when slow stopped closer than this or without an EVT TIER0
+
+yolo_check:
+  # YOLO live check (pi/tools/yolo_check.py, docs/find_orange_test_sheet.md part B, 2026-10-31): an orange on the
+  # floor at 0.5 to 2.0 m, straight ahead and 20 degrees left and right, the car still, yolo26n NCNN on the camera.
+  sample_s: 3.0               # frames per mark (about 30 at 10 Hz)
+  detect_min: 0.5             # the orange on at least this share of a mark's frames
+  bearing_tol_deg: 5          # median bearing within this of 0 or +-20
+  dist_tol_frac: 0.20         # ground-plane distance within this share of the true lens-to-middle distance, at the
+                              # side marks (outside the ToF's centre cone); straight ahead it is reported
+
+ball_check:
+  # Ball check (pi/tools/ball_check.py, docs/find_ball_test_sheet.md part B, 2026-11-02): one 30 s record.py
+  # recording, the car still, two balls in turn at 1.0 and 1.5 m straight ahead, four equal windows.
+  settle_s: 1.5               # the start of each window is skipped (the ball being placed)
+  bearing_max_deg: 10         # a sports ball within this of straight ahead is the ball on the mark
+  detect_min: 0.5             # the ball on at least this share of a window's frames
+  dist_tol_frac: 0.20         # median ground-plane distance within this share of the mark (lens to the ball's middle)
+
+gyro_scale:
+  # Gyro scale check (pi/tools/check_gyro_scale.py, docs/gyro_scale_ball_range_test_sheet.md part A, 2026-11-15): one
+  # Check drive with IMU SCALE saved and live anchors off, against the baseline Check drive (anchors off, scale 1.0).
+  scale: 0.994                # the factor under test (artifacts/s6b/calibration.json: 0.994035, sessions 0.9937 to 0.9946)
+  baseline: "20261114-090000" # Check drive 2026-11-14 07:46, fw 2.4.1, anchors off: 1216 mm, -5.6 deg, p90 448 mm
+  min_fw: "2.4.4"             # the firmware to flash for IMU SCALE (2.4.3 had the 340 ms Tier 0, never flashed)
+  route_len_frac: 0.25        # the trail within this share of the baseline's length (65.1 m): the same route
+  min_home_visits: 2
+  loop_closure_max_deg: 4.0   # heading at tag 10 on the return (s5_validation's mark), and no worse than the baseline
+
+ball_ladder:
+  # Ball range ladder (pi/tools/ball_check.py ladder, docs/gyro_scale_ball_range_test_sheet.md part B, 2026-11-15):
+  # the car still, one ball on 7 marks per floor (1.0 to 3.0 m ahead, 1.5 m at each image edge). Range: lens to the
+  # ball's middle, the ground plane under the YOLO box's bottom edge at the wheel set's camera height. One pixel of
+  # box bottom moves it about 3% at 1 m, 4% at 1.5 m, 5% at 2 m and 8% at 3 m (set B), hence two tolerances.
+  capture_s: 6                # recorded per mark
+  fps: 10                     # frames per second in the capture (YOLO on each)
+  bearing_tol_deg: 8          # a sports ball within this of the mark's bearing is the ball on the mark
+  near_max_mm: 2100           # lens range up to this (the 1.0 to 2.0 m marks, edges): detect_min / dist_tol_frac; farther: _far
+  detect_min: 0.6             # the ball on at least this share of a mark's frames
+  dist_tol_frac: 0.15         # median range within this share of the mark's
+  detect_min_far: 0.3
+  dist_tol_frac_far: 0.30
+  vlm_agree_frac: 0.25        # ladder-gemini: Gemini's range within this share of YOLO's prints AGREE (a comparison,
+                              # not a pass mark)
+
+tagcheck:
+  # Anchor tag check (pi/tools/tagcheck.py --serve, docs/anchor_tags_test_sheet.md, 2026-11-08): tags 10 to 13 on
+  # their walls, the car placed by hand with the motors off, log_s of readings per position. Distance is robot/tags.py's
+  # (horizontal, camera lens to the tag centre), the same as robotd's.
+  log_s: 5.0                  # each Log records this long
+  live_window_s: 3.0          # the live view's decode rate is over this long
+  head_decode_min: 0.90       # head-100 and head-200: the tag decoded on at least this share of frames
+  head_dist_tol_frac: 0.05    # head-100 and head-200: median distance within this share of the nominal
+  side_decode_min: 0.80       # side45-200: decode share (distance reported, not graded)
+  far_decode_min: 0.50        # head-300: decode share for the bonus (never a fail)
+
+s3_joystick:
+  # Phone joystick (semantic stage 3, pi/tools/check_s3_joystick.py, docs/joystick_test_sheet.md): one robotd run driven
+  # by hand from the page. The session's dead-man and speed cap come from its start line (teleop.yaml, --max-speed).
+  min_sessions: 1             # teleop sessions in the run, each with its end line
+  end_stop_max_ms: 200        # a session's end: STOP on the wire within this before its end line
+  stop_cmd_max_ms: 50         # a stop line's BRAKE / STOP on the wire within this (Tier 0: the reader's STOP after the EVT)
+  still_mm_s: 30              # both wheels (ST vl, vr) under this: the car is stopped
+  release_stop_max_ms: 600    # released while moving: still within this (ST every 100 ms after a stop)
+  settle_ms: 600              # the stopping distance is to the pose this long after the release (or when still, later)
+  stop_dist_max_mm:           # release to rest on the encoders while driving straight, by the speed at the release
+    slow: 60                  # first guess from the coast after a brake (docs/measurements.md) and the time to the wire
+    med: 110                  # first guess, as slow: set both from the first floor run
+  deadman_slack_ms: 80        # a dead-man stop at most the session's deadman_ms + this after the last stick update
+  pivot_min_deg: 30           # pivots both ways: one pivot run each way turning at least this (tick lines' heading)
+  stick_age_median_max_ms: 150  # the stick's age over the moving ticks, median (the page sends at joystick.py STICK_HZ)
+
+s4_mapping:
+  # Mapping drive (semantic stage 4, pi/tools/check_s4_mapping.py, docs/mapping_drive_test_sheet.md): one session
+  # folder ~/maps/<id>/ driven by hand from the joystick page. robotd also reads the anchor limits at Finish mapping:
+  # an anchor estimate within all four is written to map.json with tag_set, any other is reported and not written.
+  min_panoramas: 10           # complete panoramas (six frames each) in the session
+  heading_tol_deg: 5          # every panorama frame within this of its target heading (gyro, set B)
+  max_trail_gap_ms: 1000      # no gap between trail pose rows longer than this
+  tags_seen: [10, 11, 12, 13] # each seen at least once during the session
+  anchors_judged: [11, 12, 13]  # these anchors' estimates must be within the limits below
+  anchor_spread_mm: 200       # an anchor's weighted position spread at most this...
+  anchor_heading_spread_deg: 6  # ...its face heading's weighted spread at most this...
+  anchor_min_sightings: 10    # ...from at least this many usable sightings...
+  anchor_min_heading_sightings: 5  # ...and this many within mapping.yaml heading_max_dist_mm
+
+s5_validation:
+  # Map validation and drift correction (semantic stage 5, docs/map_validation_test_sheet.md,
+  # pi/tools/check_s5_validation.py). Two uses: the anchor limits decide which corrected anchors are written to map.json
+  # (map_session.py correct --write-tags, and robotd at Finish of an anchor pass); the rest judge the validation drive.
+  # Why the anchors are judged on the corrected 1-sigma, not stage 4's raw spread: the raw spread mixes the trail's
+  # drift between visits (the car came back 704 mm and 7 deg off) with the sightings' own noise, so a tag seen on the
+  # way out and on the way back failed however well each visit saw it (tag 12: 350 mm). After the correction the
+  # drift is in the trail, and what is left is the estimate's own uncertainty, plus the check that the visits agree.
+  anchor_min_sightings: 10        # sightings of the anchor in the solve...
+  anchor_min_heading_sightings: 5 # ...and this many within posefilter.anchor_max_mm (the tag's angle trusted)
+  anchor_sd_mm: 60                # the corrected position's 1-sigma (the ellipse's long axis) at most this plus...
+  anchor_sd_per_m_mm: 12          # ...this for every metre from the home tag (the trail to a far anchor carries drift
+                                  # the correction only bounds; the places around it share that offset). 120 mm at 5 m
+  anchor_heading_sd_deg: 2.5      # ...the facing's 1-sigma at most this...
+  anchor_visits_agree_mm: 150     # ...and every two visits' positions (each from its own sightings, on the corrected
+                                  # trail) within this
+  # The validation drive (a Check drive session, anchors in map.json and live in robotd's pose filter): three laps of
+  # the kitchen island loop and one out-and-back to the kitchen, starting and ending in front of the home tag.
+  # First marks, from the stage 4 drive (704 mm, 7.1 deg with no anchors; 246 mm after the offline correction with
+  # tag 10's return held out): set them from the first validation drive.
+  anchors_live: [11, 12, 13]      # each of these corrected the pose during the drive...
+  anchor_fixes_min: 3             # ...at least this many times (POSE SET rows with src tag<id>)
+  min_trail_m: 25                 # the drive was at least this long
+  min_home_visits: 2              # tag 10 seen at the start and on the way back
+  loop_closure_max_mm: 200        # at tag 10 on the last visit, robotd's pose (anchors live) against the tag
+  loop_closure_max_deg: 4
+  min_repeat_m: 5                 # repeat passes (mapping.yaml overlap_mm, overlap_gap_s) over at least this much trail
+  separation_p90_max_mm: 200      # ...90% of them at most this far apart
+  visits_agree_max_mm: 150        # each anchor's visits (positions from robotd's poses) within this of each other
+
+# Stage 6: candidate only. Synthetic outputs never pass the real acceptance gate.
+s6_labels:
+  required_labels: [digital piano, island, refrigerator, couch, coffee table, dining table, stairs]
+  landmark_uncertainty_mm: 1000  # Conservative major-axis proxy; proposed review threshold, not navigation accuracy.
+  known_limits: {20261113-090000: [key landmark uncertainty]}  # per session: these checks print WARN, not FAIL (accepted; docs/history.md, stage 6)
+
+s7_navigation:
+  required_targets: [piano, coffee_table, living_couch, family_couch, island]
+  repeats: 2
+  tyre_gap_error_max_mm: 300   # taped front tyres to the landmark's nearest face, against the result's planned_tyre_gap_mm
+  bearing_error_max_deg: 12    # the result's bearing_error_deg, with the end frame's landmark in its middle third
+  elapsed_max_s: 180
+  tier0_max: 0
+  speed_cap_mm_s: 420
+  required_refusals: [unknown_landmark, teleop_active]
+  blocked_recovery_required: true
+
+s8_find:
+  required_targets: [console table, [couch, fireplace], island]  # One floor setup and dock per entry (a list: any
+                                          # one). 2026-11-22: console table for the piano; the family area couch or the
+                                          # fireplace, whichever has no rug; the island, the ball on the tile >= 0.5 m
+                                          # from its edge. No rug near any ball; one ball in the room
+  dock_gap_min_mm: 50                     # Tape measure, front tyres to the ball at dock, before celebrating
+  dock_gap_max_mm: 100
+  dock_error_max_mm: 25                   # Maximum difference between the reported and measured dock gaps
+  elapsed_max_s: 420                      # Whole operation including landmark navigation and celebration
+  search_looks_max: 6                     # Ahead, each side, one closer look, facing the best, one last-bearing look
+  total_pivot_max_deg: 380                # Search, approach and the wiggle (sim worst 303, 2026-11-22: all three looks
+                                          # always taken, then a pivot to the best), allowing turn error
+  tier0_max: 0                            # No unexpected firmware safety stop on a passing floor run

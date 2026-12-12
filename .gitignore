@@ -1,0 +1,30 @@
+# Secrets (firmware: copy secrets.h.example / jev_secrets.h.example)
+secrets.h
+jev_secrets.h
+*.env
+.env
+.env.*
+# Pi-side secrets live outside the repo; never copy them in
+robot_secrets/
+gemini_mapping_key
+voice_token
+*.key
+*.pem
+*.token
+
+# Run output, mapping sessions, the robot's state and local artifacts (personal data: keep out of git)
+runs/
+maps/
+robot_state/
+artifacts/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Arduino and editors
+build/
+.vscode/
+.DS_Store

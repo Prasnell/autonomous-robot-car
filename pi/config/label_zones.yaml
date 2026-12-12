@@ -1,0 +1,25 @@
+# Human-reviewed standing zones, keyed by recorded session. An example: the made-up house of
+# pi/fixtures/make_house.py (its session id). Add your own session's places after a mapping drive.
+sessions:
+  20260101-090000:
+    places:
+      p01: living room
+      p02: living room
+      p03: living room
+      p04: living room
+      p05: living room
+      p06: living room
+      p07: living room
+      p08: hallway
+      p09: hallway
+      p10: kitchen
+      p11: kitchen
+      p12: kitchen
+      p13: kitchen
+      p14: kitchen
+      p15: kitchen
+      p16: kitchen
+      p17: hallway
+      p18: living room
+      p19: living room
+      p20: living room

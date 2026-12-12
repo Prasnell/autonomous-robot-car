@@ -1,0 +1,7 @@
+# The robot venv (~/venvs/robot): the MCP server and the voice adapter. robotd and the tools also run on the
+# system Python; the venv sees the system packages (pyserial, PyYAML) through --system-site-packages.
+#   python3 -m venv --system-site-packages ~/venvs/robot && ~/venvs/robot/bin/pip install -r pi/requirements-robot.txt
+mcp>=1.30,<2            # 2.x renamed FastMCP and changed its API
+fastapi==0.162.0
+uvicorn==0.54.0
+httpx==0.28.1
