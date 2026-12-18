@@ -4,7 +4,7 @@ P3R3 is a small four-wheeled robot car. You talk to it ("go to the island", "fin
 agent on the car decides what to do. Code on the car does the driving. A Raspberry Pi 5 with a camera runs the robot
 stack and the agent, and an ESP32 runs the motors and the safety reflexes.
 
-Video: VIDEO_LINK_HERE
+Video: https://youtu.be/P0UsmZvmjVk
 
 What it does today (V2.1): it maps a house by being driven round it once, names the rooms and furniture from the
 camera frames, drives to a named landmark or AprilTag, docks 50 to 100 mm from an object, finds a ball, and drives
